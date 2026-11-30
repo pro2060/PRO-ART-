@@ -86,7 +86,7 @@ a.b{padding:13px 26px;border-radius:999px;font-weight:500;text-decoration:none;f
 #pv{display:none;background:#14100d;min-height:70svh}
 .pv-on #pv{display:block}
 .pv-on .top,.pv-on .scene,.pv-on .hero,.pv-on .cats,.pv-on .panel,.pv-on .b2b-section{display:none}
-.pv-on .proart-video-inline{display:none}
+.pv-on .proart-video-section{display:none}
 .pvh{padding:26px 5vw 8px;text-align:right}
 .pvb{display:inline-block;margin-bottom:14px;color:var(--gold);text-decoration:none;font-size:15px}
 .pvh h2{margin:6px 0 0;font:700 clamp(30px,6vw,44px) var(--f-ar);color:var(--cream)}
@@ -232,7 +232,6 @@ a.b{padding:13px 26px;border-radius:999px;font-weight:500;text-decoration:none;f
 .gift{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--gold);background:#14100d;display:flex;flex-direction:column;gap:8px;font-size:16px}
 .gift b{color:var(--gold)}.gift select{padding:10px;border-radius:10px;border:1px solid rgba(201,164,106,.45);background:#1f1813;color:var(--cream);font:16px Tajawal,sans-serif}
 .b2b-link{display:inline-block;background:#c9a46a;color:#1a120d;padding:14px 28px;border-radius:999px;font:700 17px Tajawal,sans-serif;text-decoration:none;margin-top:16px}.b2b-section{padding:48px 6vw;text-align:center;background:linear-gradient(135deg,#302117,#17100c);border-block:1px solid #c9a46a55}.b2b-section h2{color:#f3e9dc;font-size:clamp(27px,4vw,42px);margin:0 0 12px}.b2b-section p{max-width:680px;margin:0 auto 16px;color:#cdbfae}
-.proart-video-inline{width:clamp(82px,10vw,120px);flex:0 0 auto;transition:opacity .18s ease,transform .18s ease,visibility .18s}.proart-video-inline video{border-radius:14px}.pa-video-scrolled .proart-video-inline{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
 .proart-video-section{padding:clamp(34px,6vw,66px) 5vw;background:linear-gradient(135deg,#201710,#352319 54%,#1a120d);border-block:1px solid rgba(201,164,106,.35)}
 .proart-video-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(250px,.7fr);gap:clamp(22px,5vw,56px);align-items:center}
 .proart-video-copy{text-align:right}
@@ -323,7 +322,7 @@ a.b,.b2b-link,.pbn,.pvk,.pvb,.pgr button,.pvt nav a,.ga,.cfab{transition:scale .
   <div class="box">
     <div class="eyebrow">PRO ART · HOME OF ART</div>
     <p>لوحات هاندميد ومطبوعة بجودة 4K، بنصنعها بإيدينا ونوصّلها لحد بيتك، بمقاسات وإطارات تناسب ديكورك.</p>
-    <div class="btns"><a class="b g" href="#collections">تصفح اللوحات</a><a class="b o" href="#proart-video-player" id="proart-video-toggle">شاهد فيديو PRO‑ART</a><div class="proart-video-frame proart-video-inline"><video id="proart-video-player" controls playsinline preload="metadata" aria-label="فيديو PRO-ART من اختيار الصورة إلى اختيار الفريم"><source src="./videos/proart-six-scenes.mp4" type="video/mp4">عذرًا، متصفحك لا يدعم تشغيل الفيديو.</video></div><a class="b o" href="./engineers.html">توريدات المهندسين | عرض سعر</a><a class="b o" href="https://wa.me/201276593304">اطلب على واتساب</a></div>
+    <div class="btns"><a class="b g" href="#collections">تصفح اللوحات</a><a class="b o" href="#proart-video" id="proart-video-toggle">شاهد فيديو PRO‑ART</a><a class="b o" href="./engineers.html">توريدات المهندسين | عرض سعر</a><a class="b o" href="https://wa.me/201276593304">اطلب على واتساب</a></div>
   </div>
 </section>
 
@@ -351,6 +350,22 @@ a.b,.b2b-link,.pbn,.pvk,.pvb,.pgr button,.pvt nav a,.ga,.cfab{transition:scale .
 <div class="ofc"><b>هدية</b><h3>3 هاند ميد = لوحة برنت هدية</h3><p>مع كل 3 لوحات هاند ميد، تاخد لوحة برنت مقاس 60×80 سم هدية منّا، وتختارها بنفسك من تشكيلتنا.</p></div></div>
 <p class="ofn">العروض مش بتتجمع على بعض: بيتطبق الخصم الأكبر، والهدية بتتضاف فوق أي خصم.</p></section>
 <section class="panel" id="order"><img class="pbg" alt="" style="object-position:35% center" id="img3"><div class="pshade"></div><div class="pcopy"><div class="pslogan">Made To<br>Your <em>Size.</em></div><p class="psub">قولّنا المقاس والإطار ونصنعها لك.</p><a class="pbtn" href="https://wa.me/?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%84%D9%88%D8%AD%D8%A9%20%D9%85%D8%AE%D8%B5%D9%88%D8%B5%D8%A9">اطلب على واتساب</a></div></section>
+<section class="proart-video-section" id="proart-video">
+  <div class="proart-video-inner">
+    <div class="proart-video-copy">
+      <div class="ce">FROM ART TO FRAME</div>
+      <h2>من اختيار الصورة إلى اختيار الفريم</h2>
+      <p>شاهد تصورًا بصريًا لرحلة اللوحة: اختيار التصميم، تجربة الفريم، ثم شكلها النهائي في المكان.</p>
+      <p class="proart-video-note">معاينة فنية بصور توضيحية مولّدة، وليست تصويرًا لمنتج أو مراحل تنفيذ فعلية.</p>
+    </div>
+    <div class="proart-video-frame">
+      <video id="proart-video-player" controls playsinline preload="metadata" aria-label="فيديو PRO-ART من اختيار الصورة إلى الفريم">
+        <source src="./videos/proart-six-scenes.mp4" type="video/mp4">
+        عذرًا، متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+  </div>
+</section>
 <main id="pv"><div class="pvh"><a class="pvb" href="#collections">← الرئيسية</a><button class="pvk" type="button" data-open="sh-calc">حاسبة المقاسات</button><div class="ce" id="pvc"></div><h2 id="pvn"></h2></div><div class="pvt"><nav id="pvv" aria-label="التصنيفات"></nav><input id="pvs" type="search" placeholder="ابحث عن لوحة" aria-label="بحث"></div><div class="pvg"><div class="gg" id="gg"></div><div id="pve" class="pve" hidden>لوحات التصنيف ده قيد التصميم وهتتضاف قريبًا.</div><nav class="pgr" id="pvp" aria-label="الصفحات"></nav></div></main>
 <footer class="ft"><div class="fw"><h3>Welcome to PRO ART</h3><p>Home of Art — modern printed and handmade wall art, made to your size and delivered to your door. Thank you for taking the time to browse our collections and for continuing to explore with us. We are glad you are here, and we would love to help you find the piece that completes your space.</p></div><div class="fbn"><button type="button" data-open="sh-calc">حاسبة المقاسات</button><button type="button" data-open="sh-info" data-tab="order">طريقة الطلب</button><button type="button" data-open="sh-info" data-tab="refund">الاستبدال والاسترداد</button><button type="button" data-open="sh-info" data-tab="ship">الشحن والدفع</button></div><div class="fc"><a href="https://wa.me/201276593304" target="_blank" rel="noopener">WhatsApp: 01276593304</a><a href="tel:01013845828">Call: 01013845828</a><a href="mailto:proart4decor@gmail.com">proart4decor@gmail.com</a></div><div class="fcp">© 2026 PRO ART. All rights reserved.</div></footer>
 <div class="sh" id="sh-calc" hidden role="dialog" aria-modal="true" aria-labelledby="shc-t"><div class="sp"><button class="sx" type="button" aria-label="إغلاق">×</button><div class="ce">PRICE CALCULATOR</div><h2 id="shc-t">احسب سعر لوحتك</h2>
@@ -679,13 +694,8 @@ sway();addEventListener('resize',sway);if(document.fonts&&document.fonts.ready)d
 (function(){
   var video=document.getElementById('proart-video-player');
   var toggle=document.getElementById('proart-video-toggle');
-  function syncScroll(){document.body.classList.toggle('pa-video-scrolled',window.scrollY>12)}
-  syncScroll();
-  window.addEventListener('scroll',syncScroll,{passive:true});
-  if(toggle&&video)toggle.addEventListener('click',function(e){
-    e.preventDefault();
-    if(video.paused)video.play().catch(function(){});
-    else video.pause();
+  if(toggle&&video)toggle.addEventListener('click',function(){
+    video.play().catch(function(){});
   });
 })();
 </script>
