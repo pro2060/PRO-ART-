@@ -85,7 +85,7 @@ a.b{padding:13px 26px;border-radius:999px;font-weight:500;text-decoration:none;f
 
 #pv{display:none;background:#14100d;min-height:70svh}
 .pv-on #pv{display:block}
-.pv-on .top,.pv-on .scene,.pv-on .hero,.pv-on .cats,.pv-on .panel,.pv-on .b2b-section{display:none}
+.pv-on .top,.pv-on .scene,.pv-on .hero,.pv-on .cats,.pv-on .panel,.pv-on .b2b-section{display:none}; .pv-on .proart-video-inline{display:none}
 .pvh{padding:26px 5vw 8px;text-align:right}
 .pvb{display:inline-block;margin-bottom:14px;color:var(--gold);text-decoration:none;font-size:15px}
 .pvh h2{margin:6px 0 0;font:700 clamp(30px,6vw,44px) var(--f-ar);color:var(--cream)}
@@ -231,6 +231,7 @@ a.b{padding:13px 26px;border-radius:999px;font-weight:500;text-decoration:none;f
 .gift{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--gold);background:#14100d;display:flex;flex-direction:column;gap:8px;font-size:16px}
 .gift b{color:var(--gold)}.gift select{padding:10px;border-radius:10px;border:1px solid rgba(201,164,106,.45);background:#1f1813;color:var(--cream);font:16px Tajawal,sans-serif}
 .b2b-link{display:inline-block;background:#c9a46a;color:#1a120d;padding:14px 28px;border-radius:999px;font:700 17px Tajawal,sans-serif;text-decoration:none;margin-top:16px}.b2b-section{padding:48px 6vw;text-align:center;background:linear-gradient(135deg,#302117,#17100c);border-block:1px solid #c9a46a55}.b2b-section h2{color:#f3e9dc;font-size:clamp(27px,4vw,42px);margin:0 0 12px}.b2b-section p{max-width:680px;margin:0 auto 16px;color:#cdbfae}
+.proart-video-inline{width:clamp(82px,10vw,120px);flex:0 0 auto;transition:opacity .18s ease,transform .18s ease,visibility .18s}.proart-video-inline video{border-radius:14px}.pa-video-scrolled .proart-video-inline{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
 .proart-video-section{padding:clamp(34px,6vw,66px) 5vw;background:linear-gradient(135deg,#201710,#352319 54%,#1a120d);border-block:1px solid rgba(201,164,106,.35)}
 .proart-video-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(250px,.7fr);gap:clamp(22px,5vw,56px);align-items:center}
 .proart-video-copy{text-align:right}
@@ -321,26 +322,11 @@ a.b,.b2b-link,.pbn,.pvk,.pvb,.pgr button,.pvt nav a,.ga,.cfab{transition:scale .
   <div class="box">
     <div class="eyebrow">PRO ART · HOME OF ART</div>
     <p>لوحات هاندميد ومطبوعة بجودة 4K، بنصنعها بإيدينا ونوصّلها لحد بيتك، بمقاسات وإطارات تناسب ديكورك.</p>
-    <div class="btns"><a class="b g" href="#collections">تصفح اللوحات</a><a class="b o" href="#proart-video">شاهد فيديو PRO‑ART</a><a class="b o" href="./engineers.html">توريدات المهندسين | عرض سعر</a><a class="b o" href="https://wa.me/201276593304">اطلب على واتساب</a></div>
+    <div class="btns"><a class="b g" href="#collections">تصفح اللوحات</a><a class="b o" href="#proart-video-player" id="proart-video-toggle">شاهد فيديو PRO‑ART</a><div class="proart-video-frame proart-video-inline"><video id="proart-video-player" controls playsinline preload="metadata" aria-label="فيديو PRO-ART من اختيار الصورة إلى اختيار الفريم"><source src="./videos/proart-six-scenes.mp4" type="video/mp4">عذرًا، متصفحك لا يدعم تشغيل الفيديو.</video></div><a class="b o" href="./engineers.html">توريدات المهندسين | عرض سعر</a><a class="b o" href="https://wa.me/201276593304">اطلب على واتساب</a></div>
   </div>
 </section>
 
-<section class="proart-video-section" id="proart-video">
-  <div class="proart-video-inner">
-    <div class="proart-video-copy">
-      <div class="ce">FROM ART TO FRAME</div>
-      <h2>من اختيار الصورة إلى اختيار الفريم</h2>
-      <p>شاهد تصورًا بصريًا لرحلة اللوحة: اختيار التصميم، تجربة الفريم، ثم شكلها النهائي في المكان.</p>
-      <p class="proart-video-note">معاينة فنية بصور توضيحية مولّدة، وليست تصويرًا لمنتج أو مراحل تنفيذ فعلية.</p>
-    </div>
-    <div class="proart-video-frame">
-      <video id="proart-video-player" controls playsinline preload="metadata" aria-label="فيديو PRO-ART من اختيار الصورة إلى الفريم">
-        <source src="./videos/proart-six-scenes.mp4" type="video/mp4">
-        عذرًا، متصفحك لا يدعم تشغيل الفيديو.
-      </video>
-    </div>
-  </div>
-</section>
+
 
 <section class="cats" id="collections"><div class="ch"><div class="ce">COLLECTIONS</div><h2>التصنيفات</h2></div><div class="grid">
 <a class="tile" href="#cat-our"><img id="t-our" alt="" src="images/img-03-e4a6d9f774.jpg"><span class="tl"><b>OUR WORK</b><i>سابقة أعمالنا</i></span></a>
@@ -688,5 +674,19 @@ sway();addEventListener('resize',sway);if(document.fonts&&document.fonts.ready)d
 })();
 </script>
 
+<script id="proart-video-behavior">
+(function(){
+  var video=document.getElementById('proart-video-player');
+  var toggle=document.getElementById('proart-video-toggle');
+  function syncScroll(){document.body.classList.toggle('pa-video-scrolled',window.scrollY>12)}
+  syncScroll();
+  window.addEventListener('scroll',syncScroll,{passive:true});
+  if(toggle&&video)toggle.addEventListener('click',function(e){
+    e.preventDefault();
+    if(video.paused)video.play().catch(function(){});
+    else video.pause();
+  });
+})();
+</script>
 </body>
 </html>
