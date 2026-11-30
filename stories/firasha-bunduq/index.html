@@ -223,7 +223,7 @@
     target.addEventListener("click",foundLeaf);target.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();foundLeaf()}});
     $("voice").addEventListener("click",()=>{
       if(!("speechSynthesis"in window)){ $("gameMessage").textContent="ميزة الصوت غير متاحة في هذا المتصفح.";return}
-      stopVoice();const text=scenes[current].text+" "+scenes[current].dialogue;const utterance=new SpeechSynthesisUtterance(text);
+      if(speechSynthesis.speaking){stopVoice();return}const text=scenes[current].text+" "+scenes[current].dialogue;const utterance=new SpeechSynthesisUtterance(text);
       utterance.lang="ar-EG";utterance.rate=.88;utterance.pitch=1.03;
       const voices=speechSynthesis.getVoices();const arabic=voices.find(v=>v.lang.toLowerCase().startsWith("ar-eg"))||voices.find(v=>v.lang.toLowerCase().startsWith("ar"));
       if(arabic)utterance.voice=arabic;
