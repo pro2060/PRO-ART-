@@ -49,40 +49,85 @@
   ],
   "wall": [
     {
+      "id": "auto-wall-057",
+      "name": "ورق حائط 057",
+      "img": "images/auto/wall/wall-057.jpg",
+      "isNew": true
+    },
+    {
+      "id": "auto-wall-056",
+      "name": "ورق حائط 056",
+      "img": "images/auto/wall/wall-056.jpg",
+      "isNew": true
+    },
+    {
+      "id": "auto-wall-055",
+      "name": "ورق حائط 055",
+      "img": "images/auto/wall/wall-055.jpg",
+      "isNew": true
+    },
+    {
+      "id": "auto-wall-054",
+      "name": "ورق حائط 054",
+      "img": "images/auto/wall/wall-054.jpg",
+      "isNew": true
+    },
+    {
+      "id": "auto-wall-053",
+      "name": "ورق حائط 053",
+      "img": "images/auto/wall/wall-053.jpg",
+      "isNew": true
+    },
+    {
+      "id": "auto-wall-052",
+      "name": "ورق حائط 052",
+      "img": "images/auto/wall/wall-052.jpg",
+      "isNew": true
+    },
+    {
+      "id": "auto-wall-051",
+      "name": "ورق حائط 051",
+      "img": "images/auto/wall/wall-051.jpg"
+    },
+    {
+      "id": "auto-wall-050",
+      "name": "ورق حائط 050",
+      "img": "images/auto/wall/wall-050.jpg"
+    },
+    {
+      "id": "auto-wall-049",
+      "name": "ورق حائط 049",
+      "img": "images/auto/wall/wall-049.jpg"
+    },
+    {
       "id": "auto-wall-048",
       "name": "ورق حائط 048",
-      "img": "images/auto/wall/wall-048.jpg",
-      "isNew": true
+      "img": "images/auto/wall/wall-048.jpg"
     },
     {
       "id": "auto-wall-047",
       "name": "ورق حائط 047",
-      "img": "images/auto/wall/wall-047.jpg",
-      "isNew": true
+      "img": "images/auto/wall/wall-047.jpg"
     },
     {
       "id": "auto-wall-046",
       "name": "ورق حائط 046",
-      "img": "images/auto/wall/wall-046.jpg",
-      "isNew": true
+      "img": "images/auto/wall/wall-046.jpg"
     },
     {
       "id": "auto-wall-045",
       "name": "ورق حائط 045",
-      "img": "images/auto/wall/wall-045.jpg",
-      "isNew": true
+      "img": "images/auto/wall/wall-045.jpg"
     },
     {
       "id": "auto-wall-044",
       "name": "ورق حائط 044",
-      "img": "images/auto/wall/wall-044.jpg",
-      "isNew": true
+      "img": "images/auto/wall/wall-044.jpg"
     },
     {
       "id": "auto-wall-043",
       "name": "ورق حائط 043",
-      "img": "images/auto/wall/wall-043.jpg",
-      "isNew": true
+      "img": "images/auto/wall/wall-043.jpg"
     },
     {
       "id": "auto-wall-042",
