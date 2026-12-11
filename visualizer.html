@@ -87,7 +87,7 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;
 .order:hover{filter:brightness(1.08)}
 .note{margin:14px auto 0;max-width:1180px;padding:0 16px;color:var(--mute);font-size:.8rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+.seo-guide{max-width:980px;margin:32px auto;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;line-height:1.9;color:var(--text)}.seo-guide h2,.seo-guide h3{margin:0 0 12px;color:var(--gold-soft)}.seo-guide p,.seo-guide li{margin:0 0 12px;color:var(--mute)}.seo-guide a{color:var(--gold-soft)}.seo-guide ol{padding-inline-start:24px}@media(max-width:700px){.seo-guide{margin:20px 14px;padding:18px}}</style>
 <script defer src="./analytics-config.js"></script><script defer src="./analytics.js"></script>
 </head>
 <body>
@@ -163,6 +163,12 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;
       <div class="chips frames" id="frames"></div>
     </div>
   </aside>
+<section class="seo-guide" aria-labelledby="guide-title">
+<h2 id="guide-title">جرّب مقاس اللوحة على حائطك قبل الطلب</h2>
+<p>اختيار المقاس المناسب يبدأ بقياس مساحة الحائط والأثاث الموجود أسفله. أدخل عرض اللوحة وارتفاعها بالسنتيمتر، ثم حرّكها داخل المشهد حتى تتصور شكلها في المكان. المعاينة تساعدك على مقارنة المقاسات والأشكال قبل اتخاذ قرار الشراء.</p>
+<h3>طريقة استخدام المعاينة</h3><ol><li>اختر مشهد غرفة المعيشة أو غرفة النوم الأقرب إلى ديكور منزلك.</li><li>اختر تصميمًا من اللوحات المتاحة أو ارفع صورة من جهازك للمعاينة.</li><li>حدد العرض والارتفاع، ثم اسحب اللوحة إلى المكان المناسب على الحائط.</li><li>قارن الشكل النهائي، وبعدها أرسل اختيارك مع المقاس لبدء الطلب.</li></ol>
+<p>تقدم PRO ART لوحات كانفس مطبوعة وأعمالًا يدوية بمقاسات وإطارات مختلفة. إذا كنت تجهز أكثر من مساحة أو تحتاج كمية لمشروع، يمكنك الانتقال إلى <a href="./engineers.html">صفحة توريدات المهندسين والشركات</a> وطلب عرض سعر. الشحن متاح بحسب المدينة، ويمكن لفريق PRO ART مساعدتك في اختيار المقاس قبل تأكيد الطلب.</p>
+<p>نخدم طلبات القاهرة والجيزة والإسكندرية، وتختلف تكلفة الشحن حسب عنوان الاستلام. استخدم المعاينة لمقارنة الشكل والمقاس، ثم راجع السعر النهائي وخيارات التوصيل قبل إتمام الشراء.</p></section>
 </main>
 
 <p class="note">الصورة للتوضيح فقط، والألوان والمقاس الظاهر ممكن يختلفوا بدرجة بسيطة عن الواقع. صورة أوضتك بتفضل على جهازك ومش بتتبعت لأي مكان.</p>
@@ -195,12 +201,12 @@ const SIZES = [[30,40],[30,50],[40,50],[40,60],[50,80],[60,80],[70,100],[80,120]
 /* المشاهد: ppc = عدد البكسلات لكل 1 سم (متحسب من عرض الكنبة/السرير)،
    cx = منتصف اللوحة أفقيًا، by = مكان الحرف السفلي للوحة (بالبكسل) فوق الكنبة/السرير */
 const SCENES = [
-  {id:'living-1', name:'ليفنج 1',   src:'scenes/living-1.jpg',  ppc:4.64, cx:836, by:515, wall:[.09,.035,.92,.51]},
-  {id:'living-2', name:'ليفنج 2',   src:'scenes/living-2.jpg',  ppc:4.50, cx:861, by:505, wall:[.15,.035,.88,.52]},
-  {id:'living-3', name:'ليفنج 3',   src:'scenes/living-3.jpg',  ppc:4.50, cx:837, by:520, wall:[.10,.035,.91,.52]},
-  {id:'bed-1',    name:'أوضة نوم 1', src:'scenes/bedroom-1.jpg', ppc:4.85, cx:835, by:525, wall:[.11,.035,.89,.49]},
-  {id:'bed-2',    name:'أوضة نوم 2', src:'scenes/bedroom-2.jpg', ppc:4.70, cx:855, by:470, wall:[.11,.035,.89,.46]},
-  {id:'bed-3',    name:'أوضة نوم 3', src:'scenes/bedroom-3.jpg', ppc:4.70, cx:840, by:490, wall:[.11,.035,.89,.49]}
+  {id:'living-1', name:'ليفنج 1',   src:'./scenes/living-1.jpg',  ppc:4.64, cx:836, by:515, wall:[.09,.035,.92,.51]},
+  {id:'living-2', name:'ليفنج 2',   src:'./scenes/living-2.jpg',  ppc:4.50, cx:861, by:505, wall:[.15,.035,.88,.52]},
+  {id:'living-3', name:'ليفنج 3',   src:'./scenes/living-3.jpg',  ppc:4.50, cx:837, by:520, wall:[.10,.035,.91,.52]},
+  {id:'bed-1',    name:'أوضة نوم 1', src:'./scenes/bedroom-1.jpg', ppc:4.85, cx:835, by:525, wall:[.11,.035,.89,.49]},
+  {id:'bed-2',    name:'أوضة نوم 2', src:'./scenes/bedroom-2.jpg', ppc:4.70, cx:855, by:470, wall:[.11,.035,.89,.46]},
+  {id:'bed-3',    name:'أوضة نوم 3', src:'./scenes/bedroom-3.jpg', ppc:4.70, cx:840, by:490, wall:[.11,.035,.89,.49]}
 ];
 
 const FRAMES = {
@@ -377,7 +383,7 @@ function applyScene(sc,img){
 }
 async function useScene(sc){
   try{ const im=await sceneImage(sc); applyScene(sc,im); markScene(sc.id); }
-  catch(e){ showHint('الصورة '+sc.src+' مش موجودة. اتأكد إن فولدر scenes مرفوع جنب الصفحة.',true); }
+  catch(e){ showHint('تعذر تحميل صورة المشهد. جرّب مشهدًا آخر أو حدّث الصفحة.',true); }
 }
 function markScene(id){ document.querySelectorAll('.scene').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id)); }
 function renderScenes(){
