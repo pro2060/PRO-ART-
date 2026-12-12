@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pro2060.github.io/PRO-ART-/sitemap.xml
