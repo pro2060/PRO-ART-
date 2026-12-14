@@ -87,7 +87,13 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;
 .order:hover{filter:brightness(1.08)}
 .note{margin:14px auto 0;max-width:1180px;padding:0 16px;color:var(--mute);font-size:.8rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.seo-guide{max-width:980px;margin:32px auto;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;line-height:1.9;color:var(--text)}.seo-guide h2,.seo-guide h3{margin:0 0 12px;color:var(--gold-soft)}.seo-guide p,.seo-guide li{margin:0 0 12px;color:var(--mute)}.seo-guide a{color:var(--gold-soft)}.seo-guide ol{padding-inline-start:24px}@media(max-width:700px){.seo-guide{margin:20px 14px;padding:18px}}</style>
+.seo-guide{max-width:980px;margin:32px auto;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;line-height:1.9;color:var(--text)}.seo-guide h2,.seo-guide h3{margin:0 0 12px;color:var(--gold-soft)}.seo-guide p,.seo-guide li{margin:0 0 12px;color:var(--mute)}.seo-guide a{color:var(--gold-soft)}.seo-guide ol{padding-inline-start:24px}@media(max-width:700px){.seo-guide{margin:20px 14px;padding:18px}}#gallery{width:100%;max-width:100%;margin:8px 0;padding:8px;border-radius:6px;border:1px solid var(--line);font:inherit;color:var(--text);background:var(--mount)}
+#chosen{color:var(--gold-soft);font-size:.9rem;overflow-wrap:anywhere}
+#order[aria-disabled="true"],button:disabled{opacity:.5;pointer-events:none}
+#info{color:var(--gold-soft);font-weight:600}.paint[hidden],.chip[hidden],.cal[hidden]{display:none}
+.paints{max-height:176px;overflow:auto}.hint{pointer-events:none}
+@media(max-width:420px){.order{padding:10px 12px}.zoom input{min-width:0}.block{min-width:0}.panel{grid-template-columns:minmax(0,1fr)}.sum strong{font-size:1.06rem}}
+</style>
 <script defer src="./analytics-config.js"></script><script defer src="./analytics.js"></script>
 </head>
 <body>
@@ -110,14 +116,15 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;
     <div class="toolbar">
       <button class="btn" id="btnCal" type="button">ظبط المقياس</button>
       <button class="btn" id="btnReset" type="button">رجّع اللوحة مكانها</button>
-      <button class="btn" id="btnSave" type="button">حفظ صورة المعاينة</button>
+      <button class="btn" id="btnSave" disabled type="button">حفظ صورة المعاينة</button>
     </div>
 
     <div class="zoom">
-      <span>تكبير / تصغير</span>
+      <span>تكبير المعاينة</span>
       <input id="zoom" type="range" min="25" max="300" value="100" aria-label="تكبير وتصغير اللوحة">
     </div>
-    <div class="info" id="info"></div>
+    <div class="info" id="info" aria-live="polite"></div>
+    <p class="info">التكبير والتصغير للعرض فقط. لتغيير سعر الطلب اختار مقاسًا آخر من القائمة. الهوامش الفاتحة بتظهر عشان التصميم يبان كامل.</p>
 
     <div class="cal" id="cal" hidden>
       <p id="calMsg"></p>
@@ -137,6 +144,8 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;
   <aside class="panel">
     <div class="block">
       <h2>اللوحة</h2>
+      <p id="chosen" role="status"></p>
+      <select id="gallery" aria-label="اختار لوحة من الكتالوج"><option value="">اختار من لوحاتنا</option></select>
       <div class="paints" id="paints"></div>
       <div class="seg"><label class="btn" style="flex:1;justify-content:center;cursor:pointer">ارفع صورة لوحة من جهازك<input id="fileArt" type="file" accept="image/*" hidden></label></div>
     </div>
@@ -165,8 +174,8 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;
   </aside>
 <section class="seo-guide" aria-labelledby="guide-title">
 <h2 id="guide-title">جرّب مقاس اللوحة على حائطك قبل الطلب</h2>
-<p>اختيار المقاس المناسب يبدأ بقياس مساحة الحائط والأثاث الموجود أسفله. أدخل عرض اللوحة وارتفاعها بالسنتيمتر، ثم حرّكها داخل المشهد حتى تتصور شكلها في المكان. المعاينة تساعدك على مقارنة المقاسات والأشكال قبل اتخاذ قرار الشراء.</p>
-<h3>طريقة استخدام المعاينة</h3><ol><li>اختر مشهد غرفة المعيشة أو غرفة النوم الأقرب إلى ديكور منزلك.</li><li>اختر تصميمًا من اللوحات المتاحة أو ارفع صورة من جهازك للمعاينة.</li><li>حدد العرض والارتفاع، ثم اسحب اللوحة إلى المكان المناسب على الحائط.</li><li>قارن الشكل النهائي، وبعدها أرسل اختيارك مع المقاس لبدء الطلب.</li></ol>
+<p>اختيار المقاس المناسب يبدأ بقياس مساحة الحائط والأثاث الموجود أسفله. اختار مقاس اللوحة بالسنتيمتر، ثم حرّكها داخل المشهد حتى تتصور شكلها في المكان. المعاينة تساعدك على مقارنة المقاسات والأشكال قبل اتخاذ قرار الشراء.</p>
+<h3>طريقة استخدام المعاينة</h3><ol><li>اختر مشهد غرفة المعيشة أو غرفة النوم الأقرب إلى ديكور منزلك.</li><li>اختر تصميمًا من اللوحات المتاحة أو ارفع صورة من جهازك للمعاينة.</li><li>اختار المقاس والاتجاه، ثم اسحب اللوحة إلى المكان المناسب على الحائط.</li><li>قارن الشكل النهائي، وبعدها أرسل اختيارك مع المقاس لبدء الطلب.</li></ol>
 <p>تقدم PRO ART لوحات كانفس مطبوعة وأعمالًا يدوية بمقاسات وإطارات مختلفة. إذا كنت تجهز أكثر من مساحة أو تحتاج كمية لمشروع، يمكنك الانتقال إلى <a href="./engineers.html">صفحة توريدات المهندسين والشركات</a> وطلب عرض سعر. الشحن متاح بحسب المدينة، ويمكن لفريق PRO ART مساعدتك في اختيار المقاس قبل تأكيد الطلب.</p>
 <p>نخدم طلبات القاهرة والجيزة والإسكندرية، وتختلف تكلفة الشحن حسب عنوان الاستلام. استخدم المعاينة لمقارنة الشكل والمقاس، ثم راجع السعر النهائي وخيارات التوصيل قبل إتمام الشراء.</p></section>
 </main>
@@ -176,28 +185,20 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;
 <div class="bar">
   <div class="in">
     <div class="sum" id="sum"></div>
-    <a class="order" id="order" href="#" target="_blank" rel="noopener">اطلب دلوقتي</a>
+    <a class="order" id="order" aria-disabled="true" target="_blank" rel="noopener">اطلب دلوقتي</a>
   </div>
 </div>
 
+<script src="./shop.js?v=1214"></script>
 <script>
 /* ================= الإعدادات (عدّل هنا) ================= */
-const WA = '201276593304';
 
-/* لوحاتك الحقيقية: ضيف كل لوحة بالشكل ده (المسار نسبي لفولدر الموقع).
-   مثال: {name:'خط عربي ذهبي', src:'images/islamic-01.jpg'}                */
-const PAINTINGS = [
-  // {name:'اسم اللوحة', src:'images/اسم-الملف.jpg'},
-];
 
-/* جدول الأسعار: [جليتر بدون فريم، جليتر بفريم، كانفس بدون فريم، كانفس بفريم] */
-const PRICES = {
-  '30x40':[230,450,350,565],   '30x50':[290,545,420,675],   '40x50':[370,655,520,805],
-  '40x60':[430,740,605,915],   '50x80':[755,1165,950,1360], '60x80':[835,1285,1085,1540],
-  '70x100':[1380,1945,1580,2150], '80x120':[1635,2315,2015,2695], '100x100':[2005,2685,2195,2875]
-};
-const SIZES = [[30,40],[30,50],[40,50],[40,60],[50,80],[60,80],[70,100],[80,120],[100,100]];
-
+const SIZES = PRO.SZ.map(key=>key.split('x').map(Number));
+const query = new URLSearchParams(location.search);
+const frameKeys={'بني طبيعي':'brown','خشبي':'wood','أسود':'black'};
+let item=null, switching=false;
+const isHand=()=>item?.category==='hand';
 /* المشاهد: ppc = عدد البكسلات لكل 1 سم (متحسب من عرض الكنبة/السرير)،
    cx = منتصف اللوحة أفقيًا، by = مكان الحرف السفلي للوحة (بالبكسل) فوق الكنبة/السرير */
 const SCENES = [
@@ -230,26 +231,10 @@ let paintings = [];
 
 /* ================= أدوات مساعدة ================= */
 function dims(){ const [w,h]=SIZES[S.size]; return S.land ? [h,w] : [w,h]; }
-function actualDims(){ const [w,h]=dims(); return [Math.max(1,Math.round(w*S.scale)),Math.max(1,Math.round(h*S.scale))]; }
-/* نفس جدول وطريقة التسعير المستخدمة في حاسبة PRO ART: سعر ثابت للمقاسات المعروفة وتقدير بالمساحة للمقاسات الخاصة. */
-function calculatorQuote(w,h){
-  if(!(w>=20&&h>=20&&w<=200&&h<=200&&w*h<=15000)) return null;
-  const a=Math.min(w,h), b=Math.max(w,h), k=(S.material==='canvas'?2:0)+(S.frame==='none'?0:1), key=a+'x'+b;
-  if(PRICES[key]) return {value:PRICES[key][k],exact:true};
-  const keys=Object.keys(PRICES), areas=keys.map(s=>{const p=s.split('x');return Number(p[0])*Number(p[1]);});
-  let i=0; while(i<keys.length-2&&a*b>areas[i+1]) i++;
-  let value;
-  if(a*b>areas[areas.length-1]){
-    const n=keys.length-1, slope=(PRICES[keys[n]][k]-PRICES[keys[n-2]][k])/(areas[n]-areas[n-2]);
-    value=PRICES[keys[n]][k]+slope*(a*b-areas[n]);
-  } else {
-    const area=a*b,p0=areas[i],p1=areas[i+1],v0=PRICES[keys[i]][k],v1=PRICES[keys[i+1]][k];
-    value=Math.max(v0+(v1-v0)*(area-p0)/(p1-p0),25);
-  }
-  return {value:Math.round(value/5)*5,exact:false};
+function priceDetails(){
+ const [w,h]=dims();
+ return PRO.price(Math.min(w,h)+'x'+Math.max(w,h),S.material==='canvas'?'c':'g',S.frame==='none'?'0':'1',isHand());
 }
-function priceDetails(){ const [w,h]=actualDims(); return calculatorQuote(w,h)||{value:0,exact:false}; }
-function price(){ return priceDetails().value; }
 function geom(){
   const [wc,hc]=dims(), p=S.scene.ppc*S.scale, w=wc*p, h=hc*p;
   const ft = FRAMES[S.frame].c ? FRAME_CM*p : 0;
@@ -281,11 +266,11 @@ function wallBounds(){
 }
 function scaleLimits(){
   const [w,h]=dims(), wall=wallBounds(), frame=FRAMES[S.frame].c?FRAME_CM:0, p=S.scene.ppc;
-  const min=Math.max(.25,20/w,20/h);
+  const min=.25;
   const max=Math.min(3,200/w,200/h,Math.sqrt(15000/(w*h)),
     (wall.right-wall.left)/((w+2*frame)*p),
     (wall.bottom-wall.top)/((h+2*frame)*p));
-  return [Math.min(min,max),Math.max(min,max)];
+  return [Math.min(min,max),max];
 }
 function clamp(){
   const [minScale,maxScale]=scaleLimits();
@@ -328,7 +313,12 @@ function draw(opts){
 
   /* اللوحة */
   x.save(); x.beginPath(); x.rect(g.L,g.T,g.w,g.h); x.clip();
-  drawCover(x,S.art,g.L,g.T,g.w,g.h);
+  if(item){
+    // Keep the complete design, including any lettering, inside the frame.
+    const [sw,sh]=srcSize(S.art),r=Math.min(g.w/sw,g.h/sh);
+    x.fillStyle='#faf6ef';x.fillRect(g.L,g.T,g.w,g.h);
+    x.drawImage(S.art,g.L+(g.w-sw*r)/2,g.T+(g.h-sh*r)/2,sw*r,sh*r);
+  }else drawCover(x,S.art,g.L,g.T,g.w,g.h);
   const lg=x.createLinearGradient(g.L,g.T,g.L+g.w,g.T+g.h);
   lg.addColorStop(0,'rgba(255,244,225,.10)'); lg.addColorStop(.5,'rgba(255,244,225,0)'); lg.addColorStop(1,'rgba(20,10,0,.14)');
   x.fillStyle=lg; x.fillRect(g.L,g.T,g.w,g.h);
@@ -360,7 +350,7 @@ function draw(opts){
   x.beginPath(); x.arc(hx,hy,r,0,7); x.fillStyle='#c9a46a'; x.fill(); x.lineWidth=2.5*r/15; x.strokeStyle='#14100d'; x.stroke();
   x.strokeStyle='#14100d'; x.lineWidth=2*r/15; x.beginPath(); x.moveTo(hx-r*.38,hy+r*.38); x.lineTo(hx+r*.38,hy-r*.38); x.stroke();
   if(S.active){
-    const [wc,hc]=dims(); const t=Math.round(wc*S.scale)+'×'+Math.round(hc*S.scale)+' سم';
+    const [wc,hc]=dims(); const t=Math.round(S.scale*100)+'%';
     x.font='600 '+(15*r/15*1.0)+'px Cairo, sans-serif'; x.direction='ltr'; x.textAlign='center';
     const tw=x.measureText(t).width+22*r/15, th=28*r/15, tx=S.cx, ty=Math.min(cv.height-th-6,O.t+O.h+12*r/15);
     x.fillStyle='rgba(20,16,13,.9)'; x.fillRect(tx-tw/2,ty,tw,th);
@@ -377,12 +367,13 @@ function sceneImage(sc){
   });
 }
 function applyScene(sc,img){
-  S.scene=sc; S.img=img;
+  S.cal=null;$('cal').hidden=true;S.scene=sc; S.img=img;
   const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
   cv.width=w; cv.height=h; S.scale=1; place(); syncUI(); draw();
 }
-async function useScene(sc){
-  try{ const im=await sceneImage(sc); applyScene(sc,im); markScene(sc.id); }
+let sceneTicket=0;
+async function useScene(sc){const ticket=++sceneTicket;
+  try{ const im=await sceneImage(sc); if(ticket!==sceneTicket)return;applyScene(sc,im); markScene(sc.id); }
   catch(e){ showHint('تعذر تحميل صورة المشهد. جرّب مشهدًا آخر أو حدّث الصفحة.',true); }
 }
 function markScene(id){ document.querySelectorAll('.scene').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id)); }
@@ -405,7 +396,7 @@ function renderScenes(){
       off.width=Math.round(im.naturalWidth*sc); off.height=Math.round(im.naturalHeight*sc);
       off.getContext('2d').drawImage(im,0,0,off.width,off.height); URL.revokeObjectURL(url);
       const scene={id:'mine',name:'صورة أوضتك',ppc:off.width/350,cx:off.width/2,by:off.height*.42};
-      imgCache.mine=off; applyScene(scene,off); markScene('mine'); startCal(true);
+      sceneTicket++;imgCache.mine=off; applyScene(scene,off); markScene('mine'); startCal(true);
     };
     im.onerror=()=>showHint('مقدرتش أفتح الصورة دي. جرّب صورة تانية.',true);
     im.src=url; e.target.value='';
@@ -415,6 +406,7 @@ function renderScenes(){
 /* ================= معايرة المقياس ================= */
 const PRESETS=[['كنبة 3 مقاعد',210],['كنبة مقعدين',160],['سرير',160],['سرير كبير',180],['باب',90]];
 function startCal(fromUpload){
+  if(!S.scene){showHint('اختار مشهد أو ارفع صورة أوضتك الأول.');return}
   S.cal={pts:[]}; $('cal').hidden=false; $('calForm').hidden=true;
   $('calMsg').textContent=(fromUpload?'عشان اللوحة تظهر بمقاسها الحقيقي: ':'')+'اضغط على أول طرف في حاجة إنت عارف عرضها (كنبة، سرير، باب).';
   cv.style.cursor='crosshair'; draw();
@@ -432,7 +424,7 @@ $('calOk').onclick=()=>{
   const cm=parseFloat($('calCm').value), q=S.cal&&S.cal.pts;
   if(!q||q.length<2||!(cm>=10)){ $('calMsg').textContent='اكتب طول صحيح بالسنتيمتر (10 أو أكتر).'; return; }
   const d=Math.hypot(q[1].x-q[0].x,q[1].y-q[0].y); if(d<8){ $('calMsg').textContent='النقطتين قريبين جدًا. جرّب تاني.'; startCal(); return; }
-  S.scene.ppc=d/cm; S.scale=1; const keep=S.moved; stopCal(); if(!keep) place(); syncUI(); draw();
+  S.scene.ppc=d/cm; S.scale=1; const keep=S.moved; stopCal(); if(!keep) place();else clamp(); syncUI(); draw();
 };
 $('calCancel').onclick=stopCal; $('btnCal').onclick=()=>startCal(false);
 
@@ -460,27 +452,73 @@ function makeSample(k){
   return c;
 }
 const SAMPLE_NAMES=['نموذج: ذهبي على تيل','نموذج: أقواس ترابية','نموذج: غروب البحر'];
-function selectPainting(p){ S.art=p.el; S.artName=p.name; S.artKind=p.kind; document.querySelectorAll('.paint').forEach(b=>b.setAttribute('aria-pressed',b===p.btn)); syncUI(); draw(); }
+let selection=0;
+function selectPainting(p){
+ selection++;switching=false;item=p.product||null;
+ $('gallery').value=item?.id||'';
+ $('chosen').textContent=item?item.name+' · '+item.id:p.name;
+ if(isHand()&&S.size<6)S.size=6;
+ if(item)S.land=['big','parts'].includes(item.category);
+ S.art=p.el; S.artName=p.name; S.artKind=p.kind; document.querySelectorAll('.paint').forEach(b=>b.setAttribute('aria-pressed',b===p.btn));if(S.scene)place(); syncUI(); draw(); }
 function addPainting(p,select){
-  const b=document.createElement('button'); b.type='button'; b.className='paint'; b.setAttribute('aria-pressed','false'); b.title=p.name;
+  const b=document.createElement('button'); b.type='button'; b.className='paint'; b.setAttribute('aria-pressed','false'); b.title=p.name;b.setAttribute('aria-label',p.name);
   const t=document.createElement('canvas'); t.width=116; t.height=148; drawCover(t.getContext('2d'),p.el,0,0,116,148); b.appendChild(t);
   p.btn=b; b.onclick=()=>selectPainting(p); $('paints').appendChild(b); paintings.push(p); if(select) selectPainting(p);
 }
-function loadPainting(name,src,select){
-  const im=new Image(); im.onload=()=>addPainting({name,el:im,kind:'shop'},select); im.onerror=()=>console.warn('لوحة مش موجودة:',src); im.src=src;
+// Crop the artwork out of the store's different room and frame templates.
+const templates={
+ print:[[96,62,158,235]],black:[[117,40,117,169]],blue:[[108,76,141,217]],dark:[[100,88,151,219]],
+ islamic:[[91,79,125,162,300,300]],wide:[[88,14,183,88,350,225]],wide2:[[114,33,131,65,350,225]],
+ set0:[[18,38,84,129],[134,38,84,129],[249,38,84,129]],
+ set1:[[39,67,55,97],[123,67,55,97],[207,67,55,97]],
+ set2:[[12,32,97,143],[127,32,97,143],[242,32,97,143]]
+};
+function crop(im,tpl){
+ const boxes=templates[tpl];if(!boxes)return im;
+ const off=document.createElement('canvas'),gap=boxes.length>1?7:0;
+ off.width=boxes.reduce((n,b)=>n+b[2],0)+(boxes.length-1)*gap;
+ off.height=boxes[0][3];
+ let left=0;
+ for(const [x,y,w,h,bw=350,bh=350] of boxes){
+  const sx=im.naturalWidth/bw,sy=im.naturalHeight/bh;
+  off.getContext('2d').drawImage(im,x*sx,y*sy,w*sx,h*sy,left,0,w,h);
+  left+=w+gap;
+ }
+ return off;
+}
+function pending(){
+ switching=true;$('order').removeAttribute('href');$('order').setAttribute('aria-disabled','true');
+ $('btnSave').disabled=true;$('chosen').textContent='جاري تحميل اللوحة…';
+}
+function missing(){
+ pending();$('chosen').textContent='تعذّر تحميل اللوحة. اختار تصميم تاني أو حدّث الصفحة.';
+ $('gallery').value='';$('sum').textContent='اختار لوحة متاحة';S.art=null;draw();
+}
+function pick(product){
+ const ticket=++selection;
+ pending();
+ const known=paintings.find(p=>p.product===product);
+ if(known){selectPainting(known);return}
+ const im=new Image();
+ im.onload=()=>{if(ticket!==selection)return;
+  addPainting({name:product.name,el:crop(im,product.template),kind:'shop',product},true);
+ };
+ im.onerror=()=>{if(ticket===selection)missing()};
+ im.src=product.img;
 }
 $('fileArt').onchange=e=>{
   const f=e.target.files[0]; if(!f) return; const url=URL.createObjectURL(f), im=new Image();
-  im.onload=()=>addPainting({name:'صورة من عندي',el:im,kind:'mine'},true); im.src=url; e.target.value='';
+  im.onload=()=>{URL.revokeObjectURL(url);addPainting({name:'صورة من عندي',el:im,kind:'mine'},true)};
+ im.onerror=()=>{URL.revokeObjectURL(url);showHint('تعذّر فتح الصورة. جرّب صورة تانية.')}; im.src=url; e.target.value='';
 };
 
 /* ================= واجهة المقاس والفريم ================= */
 function renderSizes(){
   const box=$('sizes'); box.innerHTML='';
   SIZES.forEach((s,i)=>{
-    const k=s[0]+'x'+s[1], idx=(S.material==='canvas'?2:0)+(S.frame==='none'?0:1);
+    const k=s[0]+'x'+s[1];if(isHand()&&!PRO.HM[k])return;const idx=(S.material==='canvas'?2:0)+(S.frame==='none'?0:1);
     const b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',i===S.size);
-    b.innerHTML='<b>'+s[0]+'×'+s[1]+'</b><small>'+PRICES[k][idx].toLocaleString('en-US')+' ج</small>';
+    b.innerHTML='<b>'+(S.land?s[1]:s[0])+'×'+(S.land?s[0]:s[1])+'</b><small>'+(isHand()?PRO.HM:PRO.PR)[k][idx].toLocaleString('en-US')+' ج</small>';
     b.onclick=()=>{ S.size=i; S.scale=1; if(!S.moved) place(); else clamp(); syncUI(); draw(); };
     box.appendChild(b);
   });
@@ -497,13 +535,13 @@ document.querySelectorAll('#orient .chip').forEach(b=>b.onclick=()=>{ S.land=b.d
 document.querySelectorAll('#mat .chip').forEach(b=>b.onclick=()=>{ S.material=b.dataset.m; syncUI(); });
 
 function orderText(){
-  const [w,h]=actualDims(), q=calculatorQuote(w,h), name = S.artKind==='mine' ? 'صورة من عندي (هبعتها على واتساب)' : S.artKind==='sample' ? 'لسه هحدد اللوحة معاكم' : S.artName;
-  const priceLine=q?'- السعر حسب حاسبة PRO ART: '+q.value.toLocaleString('en-US')+' جنيه'+(q.exact?'':' (تقديري للمقاس المخصص)'):'- السعر: يرجى التأكيد مع PRO ART';
-  return ['أهلًا PRO ART، عاوز أطلب لوحة بعد ما جرّبتها في صفحة "شوف اللوحة في بيتك":',
-    '- اللوحة: '+name, '- المقاس الفعلي: '+w+'×'+h+' سم ('+(S.land?'عرضي':'طولي')+')',
-    '- الخامة: '+(S.material==='canvas'?'كانفس':'جليتر'), '- الفريم: '+FRAMES[S.frame].label,
-    priceLine, '- الغرفة: '+S.scene.name,
-    'محتاج أتأكد من التفاصيل والشحن.'].join('\n');
+  const [w,h]=dims();
+  const name=item?PRO.reference(item):S.artKind==='mine'?'صورة من عندي (هبعتها على واتساب)':'لسه هحدد اللوحة معاكم';
+  return ['أهلًا PRO ART، جرّبت اللوحة في بيتي وعايز أطلبها.',
+    name, 'المقاس المطلوب '+w+'×'+h+' سم ('+(w===h?'مربع':S.land?'عرضي':'طولي')+')',isHand()?'هاند ميد':'برنت',
+    (S.material==='canvas'?'كانفس':'جليتر')+' · '+FRAMES[S.frame].label,
+    'السعر '+priceDetails().toLocaleString('en-US')+' جنيه','الغرفة '+S.scene.name,
+    'ممكن تأكيد التفاصيل والشحن؟'].join('\n');
 }
 function syncUI(){
   if(!S.scene) return;
@@ -513,19 +551,20 @@ function syncInfo(){
   if(!S.scene) return;
   document.querySelectorAll('#orient .chip').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.o==='l')===S.land));
   document.querySelectorAll('#mat .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.material));
-  const [w,h]=actualDims(), q=priceDetails(), [minScale,maxScale]=scaleLimits();
-  $('sum').innerHTML='<strong>'+q.value.toLocaleString('en-US')+' جنيه</strong>'+w+'×'+h+' سم · '+(S.material==='canvas'?'كانفس':'جليتر')+' · '+FRAMES[S.frame].label+(q.exact?'':' · تقديري');
-  $('order').href='https://wa.me/'+WA+'?text='+encodeURIComponent(orderText());
-  $('zoom').min=Math.round(minScale*100); $('zoom').max=Math.round(maxScale*100);
+  if(switching||!S.art)return;
+  const [w,h]=dims(), [minScale,maxScale]=scaleLimits();
+  $('sum').innerHTML='<strong>'+priceDetails().toLocaleString('en-US')+' جنيه</strong><bdi dir="ltr">'+w+'×'+h+'</bdi> سم · '+(isHand()?'هاند ميد · ':'')+(S.material==='canvas'?'كانفس':'جليتر')+' · '+FRAMES[S.frame].label;
+  $('order').href=PRO.wa(orderText());$('order').removeAttribute('aria-disabled');$('btnSave').disabled=false;
+  $('zoom').min=Math.floor(minScale*100);$('zoom').max=Math.ceil(maxScale*100);
   $('zoom').value=Math.round(S.scale*100);
-  $('info').textContent='المقاس الفعلي: '+w+'×'+h+' سم · '+(q.exact?'السعر مطابق للمقاس في الحاسبة.':'سعر تقديري حسب حاسبة PRO ART للمقاس المخصص.');
+  $('info').textContent='مقاس الطلب '+w+'×'+h+' سم'+(maxScale<1?' · مساحة العرض أصغر من المقاس، فصغّرنا المعاينة بس.':Math.abs(S.scale-1)>.005?' · العرض بنسبة '+Math.round(S.scale*100)+'٪':'');
 }
 
-/* ================= السحب والتكبير ================= */
 function toCanvas(c){ const r=cv.getBoundingClientRect(); return {x:(c.clientX-r.left)*cv.width/r.width, y:(c.clientY-r.top)*cv.height/r.height}; }
 function hitArt(pt){ const g=geom(); return pt.x>=g.L-g.ft&&pt.x<=g.L+g.w+g.ft&&pt.y>=g.T-g.ft&&pt.y<=g.T+g.h+g.ft; }
 function hitHandle(pt){ const g=geom(); return Math.hypot(pt.x-(g.L+g.w+g.ft),pt.y-(g.T+g.h+g.ft))<=handleR()*1.9; }
 function beginAt(pt){
+  if(!S.img||!S.art)return false;
   if(S.cal){ addCalPoint(pt); return false; }
   if(hitHandle(pt)){ S.mode={t:'resize',d0:Math.hypot(pt.x-S.cx,pt.y-S.cy)||1,s0:S.scale}; }
   else if(hitArt(pt)){ S.mode={t:'drag',dx:S.cx-pt.x,dy:S.cy-pt.y}; }
@@ -550,7 +589,7 @@ window.addEventListener('mousemove',e=>{
 });
 window.addEventListener('mouseup',endMode);
 cv.addEventListener('wheel',e=>{
-  if(S.cal||!hitArt(toCanvas(e))) return; e.preventDefault();
+  if(!S.img||!S.art||S.cal||!hitArt(toCanvas(e))) return; e.preventDefault();
   S.scale*=Math.exp(-e.deltaY*.0012); clamp(); syncInfo(); draw();
 },{passive:false});
 
@@ -558,6 +597,7 @@ cv.addEventListener('wheel',e=>{
 let pinch=null;
 cv.addEventListener('touchstart',e=>{
   if(S.cal){ e.preventDefault(); if(e.changedTouches.length) addCalPoint(toCanvas(e.changedTouches[0])); return; }
+  if(!S.img||!S.art)return;
   if(e.touches.length===2){
     const a=toCanvas(e.touches[0]), b=toCanvas(e.touches[1]);
     if(hitArt(a)||hitArt(b)){ e.preventDefault(); pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:S.scale}; S.mode=null; S.active=true; dismissHint(); draw(); }
@@ -592,15 +632,34 @@ function showHint(t,keep){ const h=$('hint'); h.textContent=t; h.classList.remov
 function dismissHint(){ $('hint').classList.add('off'); }
 
 /* ================= تشغيل ================= */
-(function init(){
-  renderScenes();
-  [0,1,2].forEach(i=>addPainting({name:SAMPLE_NAMES[i],el:makeSample(i),kind:'sample'},i===0));
-  PAINTINGS.forEach(p=>loadPainting(p.name,p.src,false));
-  /* رابط من صفحة منتج: visualizer.html?img=images/xx.jpg&name=اسم اللوحة */
-  const q=new URLSearchParams(location.search), qi=q.get('img');
-  if(qi){ try{ const u=new URL(qi,location.href); if(u.origin===location.origin) loadPainting(q.get('name')||'لوحة من الموقع',u.href,true); }catch(e){} }
-  useScene(SCENES[0]);
-  hintTimer=setTimeout(dismissHint,9000);
+(async function init(){
+ renderScenes();pending();
+ useScene(SCENES[0]);
+ const ticket=selection;
+ const ok=await PRO.load();
+ const products=[];
+ for(const [key,title] of [['print','مطبوعات'],['abs','تجريدي'],['isl','إسلامي'],['hand','هاند ميد'],['parts','ثلاث قطع'],['big','مقاسات كبيرة']]){
+  const group=document.createElement('optgroup');group.label=title;
+  for(const product of PRO.cat[key]){
+   products.push(product);group.append(new Option(product.name,product.id));
+  }
+  $('gallery').append(group);
+ }
+ $('gallery').options[0].disabled=true;
+ $('gallery').onchange=()=>{const target=products.find(p=>p.id===$('gallery').value);if(target)pick(target)};
+ [0,1,2].forEach(i=>addPainting({name:SAMPLE_NAMES[i],el:makeSample(i),kind:'sample'},false));
+ if(selection!==ticket)return;
+ if(!ok)showHint('بعض التصميمات ما اتحمّلتش. جرّب تحديث الصفحة.');
+ const id=query.get('id'),img=query.get('img');
+ const product=id?products.find(p=>p.id===id):img?products.find(p=>p.img===img.replace(/^\.\//,'')):products[0];
+ if(!product){missing();return}
+ const n=PRO.SZ.indexOf(query.get('s'));
+ if(n>=0)S.size=n;
+ if(query.has('t'))S.material=query.get('t')==='g'?'glitter':'canvas';
+ S.frame=query.get('f')==='0'?'none':Object.hasOwn(frameKeys,query.get('c'))?frameKeys[query.get('c')]:'black';
+ if(id)document.querySelector('header a').href='./#cat-'+product.category;
+ pick(product);
+ hintTimer=setTimeout(dismissHint,9000);
 })();
 </script>
 </body>

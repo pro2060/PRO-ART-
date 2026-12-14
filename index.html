@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"PRO ART","url":"https://pro2060.github.io/PRO-ART-/","image":"https://pro2060.github.io/PRO-ART-/images/img-26-17e1331085.jpg","telephone":"+201276593304","description":"تصنيع وتوريد لوحات كانفس مطبوعة وهاند ميد وورق حائط حسب المقاس في دمياط. توريدات للمهندسين والفنادق وشحن لجميع محافظات مصر.","address":{"@type":"PostalAddress","streetAddress":"الشارع الحربي، أمام أديداس","addressLocality":"دمياط","addressCountry":"EG"}}</script>
  <meta name="description" content="اكتشف لوحات كانفس وهاند ميد من PRO ART، واختر المقاس والسعر المناسبين أو اطلب توريدات فنية لمشروعك في مصر.">
  <link rel="canonical" href="https://pro2060.github.io/PRO-ART-/">
- <script>if(location.pathname.endsWith("/index.html")){location.replace(location.pathname.slice(0,-10));}</script>
+ <script>if(location.pathname.endsWith("/index.html")){location.replace(location.pathname.slice(0,-10)+location.search+location.hash);}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500&display=swap">
 <style>
 @font-face{font-family:"Lionsys";src:url(fonts/Lionsys.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -322,6 +322,30 @@ a.b,.b2b-link,.pbn,.pvk,.pvb,.pgr button,.pvt nav a,.ga,.cfab{transition:scale .
 </style>
 
 <script defer src="./analytics-config.js"></script><script defer src="./analytics.js"></script>
+<style>
+.advice{display:flex;align-items:center;justify-content:center;gap:32px;text-align:right;padding:32px 6vw}
+.advice p,.advice h2,.advice a{margin:0}.advice a{flex-shrink:0}.advice p,.actual p{line-height:1.8}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);max-width:840px;margin:22px auto;gap:10px}
+.proof img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:1;border-radius:10px}
+.actual .outline{background:none;color:var(--cream);border:1px solid var(--gold)}
+#filters{padding:10px 14px;background:#1f1813;border:1px solid #c9a46a55;border-radius:12px}
+#filters summary{cursor:pointer;font-weight:500;line-height:1.6;color:var(--gold)}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin:14px 0 6px;align-items:end}
+.options label{min-width:0;color:var(--muted);font-size:14px}
+.options select,.options input{width:100%;padding:8px 6px;height:44px;background:var(--bg);border:1px solid #c9a46a75;border-radius:8px;color:var(--cream);font:16px Tajawal,sans-serif;display:block;margin-top:5px}
+.options button{margin:0;min-height:44px;cursor:pointer}
+.filter-summary{display:flex;align-items:center;gap:16px}#matches,#catalogWarning{margin:12px 0;font-size:15px;color:var(--muted)}
+#catalogWarning{color:var(--gold)}
+.gb{flex:1}.gb .gp{margin-top:auto}.gc,.gb,.gc fieldset,.wall-dim-grid>*{min-width:0}
+.gb .gz{max-width:100%}
+.gc a.assist{border-radius:12px;padding:9px 4px;display:flex;align-items:center;justify-content:center;color:var(--cream);font:500 14px/1.4 Tajawal,sans-serif;border:1px solid #c9a46a99;text-decoration:none;text-align:center;min-height:42px}
+.gc a.contact{color:#c0e8c7;background:#183426;border-color:#78b88477}
+.gc a.assist:hover{border-color:var(--cream)}
+.gc .gi{cursor:zoom-in}.sp [hidden],#pv [hidden]{display:none!important}
+.gift select{min-width:0;max-width:100%}.gc .gs label span{direction:rtl}
+@media(max-width:650px){.advice{flex-direction:column;text-align:center;gap:14px}.advice p{margin-top:8px}.pvg{padding:12px 3vw 80px}.options{grid-template-columns:repeat(2,minmax(0,1fr))}.gb{padding:0 8px 12px}.gg{gap:8px}.gc .gs label span{padding:6px 7px}.pvt{padding:8px 3vw}.gc .ga{padding:11px 4px}.pvt nav{scrollbar-width:thin}#filters summary{font-size:14px}}
+@media(max-width:350px){.gg{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -337,12 +361,17 @@ a.b,.b2b-link,.pbn,.pvk,.pvb,.pgr button,.pvt nav a,.ga,.cfab{transition:scale .
   <div class="box">
     <div class="eyebrow">PRO ART · HOME OF ART</div>
     <p>لوحات هاندميد ومطبوعة بجودة 4K، بنصنعها بإيدينا ونوصّلها لحد بيتك، بمقاسات وإطارات تناسب ديكورك.</p>
-    <div class="btns"><a class="b g" href="#collections">تصفح اللوحات</a><a class="b o" href="#proart-video" id="proart-video-toggle">شاهد فيديو PRO‑ART</a><a class="b o" href="./engineers.html">توريدات المهندسين | عرض سعر</a><a class="b o" href="https://wa.me/201276593304">اطلب على واتساب</a></div>
+    <div class="btns"><a class="b g" href="#collections">تصفح اللوحات</a><a class="b o" href="#cat-all">اختار حسب اللون والسعر</a><a class="b o" href="#proart-video" id="proart-video-toggle">شاهد فيديو PRO‑ART</a><a class="b o" href="./engineers.html">توريدات المهندسين | عرض سعر</a><a class="b o" href="https://wa.me/201276593304">اطلب على واتساب</a></div>
   </div>
 </section>
 
 
 
+<section class="b2b-section advice" id="advice">
+ <div><h2>محتار تختار لوحة؟</h2>
+ <p>ابعت صورة المكان وعرض الحيطة على واتساب، وهنرشّح لك ٣ تصميمات تناسب ديكورك مجانًا.</p></div>
+ <a class="b2b-link" target="_blank" rel="noopener" href="https://wa.me/201276593304?text=أهلًا%20PRO%20ART،%20عايز%20ترشيح%20٣%20تصميمات%20مجانًا.%20هبعت%20صورة%20المكان%20وعرض%20الحيطة.">اطلب ترشيح مجاني</a>
+</section>
 <section class="cats" id="collections"><div class="ch"><div class="ce">COLLECTIONS</div><h2>التصنيفات</h2></div><div class="grid">
 <a class="tile" href="#cat-our"><img id="t-our" alt="" src="images/img-03-e4a6d9f774.jpg"><span class="tl"><b>OUR WORK</b><i>سابقة أعمالنا</i></span></a>
 <a class="tile" href="#cat-abs"><img id="t-abs" alt="" src="images/img-04-519cf144c8.jpg"><span class="tl"><b>ABSTRACT ART</b><i>فن تجريدي</i></span></a>
@@ -354,16 +383,23 @@ a.b,.b2b-link,.pbn,.pvk,.pvb,.pgr button,.pvt nav a,.ga,.cfab{transition:scale .
 <a class="tile" href="#cat-big"><img id="t-big" alt="" src="images/img-10-8115576a8b.jpg"><span class="tl"><b>BIG SIZE ART</b><i>مقاسات كبيرة</i></span></a>
 </div></section>
 <section class="cc" id="calc"><div class="ce">PRICE CALCULATOR</div><h2>احسب سعر لوحتك</h2><p>اكتب أي مقاس تحبه واختار الخامة والإطار، والسعر يظهر قدامك فورًا.</p><button class="pbn" type="button" data-open="sh-calc">افتح حاسبة المقاسات</button></section>
-<section class="panel" id="rooms"><img class="pbg" alt="" style="object-position:50% 40%" src="images/img-11-d43bd4ace8.jpg"><div class="pshade"></div><div class="pcopy"><div class="pslogan">Every Room<br>Has A <em>Story.</em></div><p class="psub">اختار لوحتك حسب الغرفة واللون والمقاس.</p><a class="pbtn" href="#collections">تصفح اللوحات</a></div></section>
+<section class="panel" id="rooms"><img class="pbg" alt="" style="object-position:50% 40%" src="images/img-11-d43bd4ace8.jpg"><div class="pshade"></div><div class="pcopy"><div class="pslogan">Every Room<br>Has A <em>Story.</em></div><p class="psub">اختار لوحتك حسب الغرفة واللون والمقاس.</p><a class="pbtn" href="#cat-all">اختار حسب الغرفة</a></div></section>
 <section class="panel" id="offer"><img class="pbg" alt="" style="object-position:50% 40%" src="images/img-12-e1cb13e4bd.jpg"><div class="pshade"></div><div class="pcopy"><div class="pslogan">A Gift For<br>Your <em>Walls.</em></div><p class="psub">خصم 10% على أول طلب، لفترة محدودة.</p><a class="pbtn" href="#offer-details" data-first>استفد بالخصم</a></div></section>
 <section class="b2b-section" aria-label="معاينة اللوحات في منزلك"><h2>شوف اللوحة في بيتك</h2><p>جرّب التابلوه على حوائط غرف المعيشة والنوم، واختار المقاس والخامة والفريم قبل ما تطلب.</p><a class="b2b-link" href="./visualizer.html">ابدأ معاينة التابلوهات</a></section>
 <section class="b2b-section" aria-label="توريدات المهندسين والشركات"><h2>توريدات المهندسين والشركات</h2><p>برنت كانفس وهاند ميد للمشروعات السكنية والتجارية — اكتشف إمكانيات التوريد واطلب عرض سعر مخصص.</p><a class="b2b-link" href="./engineers.html">استعرض التوريدات واطلب عرض سعر</a></section>
 <section class="ofs" id="offers"><div class="ce">OFFERS</div><h2>عروض PRO ART</h2><p class="ofp">لأن اختيار لوحتك لحظة تستاهل تتحتفل بيها، جهزنالك مكافآت من أول طلب.</p><div class="ofg">
-<div class="ofc fl" id="flash"><div class="fl-pic"><span class="fl-tag">FLASH SALE</span><img id="fl-img" alt="" width="350" height="350"></div><div class="fl-body"><div class="ce">LIMITED OFFER</div><h3 class="fl-t">Flash Sale</h3><div class="fl-big"><b>50%</b><small>خصم</small></div><div class="fl-name" id="fl-name"></div><div class="fl-mq" aria-label="احصل بخصم 50% الان يتبقى قطعتان"><span id="fl-mq">احصل بخصم 50% الان يتبقى قطعتان</span></div><div class="fl-cd" role="timer" aria-label="الوقت المتبقي على انتهاء العرض"><div><b id="fl-h">00</b><i>ساعة</i></div><span>:</span><div><b id="fl-m">00</b><i>دقيقة</i></div><span>:</span><div><b id="fl-s">00</b><i>ثانية</i></div></div><a class="pbn" id="fl-wa" href="#" target="_blank" rel="noopener">اطلب العرض على واتساب</a></div></div>
+<div class="ofc fl" id="flash"><div class="fl-pic"><span class="fl-tag">FLASH SALE</span><img id="fl-img" alt="" width="350" height="350"></div><div class="fl-body"><div class="ce">LIMITED OFFER</div><h3 class="fl-t">Flash Sale</h3><div class="fl-big"><b>50%</b><small>خصم</small></div><div class="fl-name" id="fl-name"></div><p class="cn">العرض على التصميم الموضّح. اسألنا عن المقاس المتاح والسعر بعد الخصم قبل الطلب.</p><a class="pbn" id="fl-wa" href="#" target="_blank" rel="noopener">اطلب العرض على واتساب</a></div></div>
 <div class="ofc"><b>10%</b><h3>أهلًا بيك معانا</h3><p>أول مرة تطلب من PRO ART؟ فعّل خصم 10% على أول طلب، وهيظهر تلقائيًا في سلتك.</p><button class="pbn" type="button" data-first>فعّل خصم أول طلب</button></div>
 <div class="ofc"><b>20%</b><h3>كبّر طلبك واستفيد</h3><p>أي طلب يتجاوز 10,000 جنيه بياخد خصم 20% تلقائيًا على إجمالي الطلب. مثالي للشقق الكاملة والمكاتب.</p></div>
 <div class="ofc"><b>هدية</b><h3>3 هاند ميد = لوحة برنت هدية</h3><p>مع كل 3 لوحات هاند ميد، تاخد لوحة برنت مقاس 60×80 سم هدية منّا، وتختارها بنفسك من تشكيلتنا.</p></div></div>
 <p class="ofn">العروض مش بتتجمع على بعض: بيتطبق الخصم الأكبر، والهدية بتتضاف فوق أي خصم.</p></section>
+<section class="b2b-section actual">
+ <div class="ce">PRO ART · DAMIETTA</div><h2>شوف تفاصيل الشغل عن قرب</h2>
+ <div class="proof"><a href="#cat-our"><img loading="lazy" width="320" height="320" src="images/img-90-89b596a305.jpg" alt="لوحة في مكانها على الحائط"></a><a href="#cat-our"><img loading="lazy" width="320" height="320" src="images/img-89-808e750733.jpg" alt="تفاصيل تشطيب الفريم"></a><a href="#cat-our"><img loading="lazy" width="320" height="320" src="images/img-58-410faa1e05.jpg" alt="لوحات من أعمالنا"></a></div>
+ <p>بنجهّز اللوحة حسب مقاسك وخامتك. قبل الدفع بنأكد معاك مدة التجهيز وموعد الشحن وتكلفته حسب المحافظة.</p>
+ <a class="b2b-link" href="#cat-our">شوف سابقة أعمالنا</a>
+ <a class="b2b-link outline" href="https://wa.me/201276593304?text=ممكن%20أعرف%20مدة%20التجهيز%20والشحن؟%20المحافظة%20والمقاس%20هما%20" target="_blank" rel="noopener">اسأل عن موعد التسليم</a>
+</section>
 <section class="panel" id="order"><img class="pbg" alt="" style="object-position:35% center" id="img3"><div class="pshade"></div><div class="pcopy"><div class="pslogan">Made To<br>Your <em>Size.</em></div><p class="psub">قولّنا المقاس والإطار ونصنعها لك.</p><a class="pbtn" href="https://wa.me/?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%84%D9%88%D8%AD%D8%A9%20%D9%85%D8%AE%D8%B5%D9%88%D8%B5%D8%A9">اطلب على واتساب</a></div></section>
 <section class="proart-video-section" id="proart-video">
   <div class="proart-video-inner">
@@ -381,14 +417,26 @@ a.b,.b2b-link,.pbn,.pvk,.pvb,.pgr button,.pvt nav a,.ga,.cfab{transition:scale .
     </div>
   </div>
 </section>
-<main id="pv"><div class="pvh"><a class="pvb" href="#collections">← الرئيسية</a><button class="pvk" type="button" data-open="sh-calc">حاسبة المقاسات</button><div class="ce" id="pvc"></div><h2 id="pvn"></h2></div><div class="pvt"><nav id="pvv" aria-label="التصنيفات"></nav><input id="pvs" type="search" placeholder="ابحث عن لوحة" aria-label="بحث"></div><div class="pvg"><div class="gg" id="gg"></div><div id="pve" class="pve" hidden>لوحات التصنيف ده قيد التصميم وهتتضاف قريبًا.</div><nav class="pgr" id="pvp" aria-label="الصفحات"></nav></div></main>
+<main id="pv"><div class="pvh"><a class="pvb" href="#collections">← الرئيسية</a><button class="pvk" type="button" data-open="sh-calc">حاسبة المقاسات</button><div class="ce" id="pvc"></div><h2 id="pvn"></h2></div><div class="pvt"><nav id="pvv" aria-label="التصنيفات"></nav><input id="pvs" type="search" placeholder="ابحث عن لوحة" aria-label="بحث"></div><div class="pvg">
+ <details id="filters"><summary>اختار حسب اللون والغرفة والمقاس والسعر</summary>
+ <div class="options">
+  <label>نوع الفن<select id="artType"></select></label>
+  <label>اللون<select id="shade"><option value="">كل الألوان</option></select></label>
+  <label>ترشيحات للغرفة<select id="room"><option value="">كل الغرف</option><option value="l">غرفة المعيشة</option><option value="b">غرفة النوم</option><option value="o">مكتب</option></select></label>
+  <label id="dimension">المقاس (سم)<select id="measure"><option value="">كل المقاسات</option></select></label>
+  <label id="budget">حد السعر الابتدائي<input type="number" min="1" placeholder="جنيه" inputmode="numeric" id="limit"></label>
+  <button class="pvk" id="resetFilters" type="button">مسح الاختيارات</button>
+ </div></details>
+ <div class="filter-summary"><div id="matches" role="status"></div><button hidden type="button" class="fk" id="clearSelection">مسح الكل</button></div><div id="catalogWarning" hidden>بعض الصور ما اتحمّلتش. <button class="pvk" type="button" id="retry">إعادة المحاولة</button></div>
+ <div class="gg"  id="gg"></div><div id="pve" class="pve" hidden>لوحات التصنيف ده قيد التصميم وهتتضاف قريبًا.</div><nav class="pgr" id="pvp" aria-label="الصفحات"></nav></div></main>
 <footer class="ft"><div class="fw"><h3>Welcome to PRO ART</h3><p>Home of Art — modern printed and handmade wall art, made to your size and delivered to your door. Thank you for taking the time to browse our collections and for continuing to explore with us. We are glad you are here, and we would love to help you find the piece that completes your space.</p></div><div class="fbn"><button type="button" data-open="sh-calc">حاسبة المقاسات</button><button type="button" data-open="sh-info" data-tab="order">طريقة الطلب</button><button type="button" data-open="sh-info" data-tab="refund">الاستبدال والاسترداد</button><button type="button" data-open="sh-info" data-tab="ship">الشحن والدفع</button></div><div class="fc"><a href="https://wa.me/201276593304" target="_blank" rel="noopener">WhatsApp: 01276593304</a><a href="tel:01013845828">Call: 01013845828</a><a href="mailto:proart4decor@gmail.com">proart4decor@gmail.com</a></div><div class="fc" style="margin-top:14px"><a href="https://www.facebook.com/proart4decor" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/pro_art_frames/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://g.page/r/Ce99zowYi1z_EAE/review" target="_blank" rel="noopener noreferrer">قيّم تجربتك على جوجل</a></div><div class="fcp">© 2026 PRO ART. All rights reserved.</div></footer>
 <div class="sh" id="sh-calc" hidden role="dialog" aria-modal="true" aria-labelledby="shc-t"><div class="sp"><button class="sx" type="button" aria-label="إغلاق">×</button><div class="ce">PRICE CALCULATOR</div><h2 id="shc-t">احسب سعر لوحتك</h2>
-<div class="cr"><label>العرض (سم)<input id="cw" type="number" inputmode="decimal" min="20" max="200" value="60"></label><label>الطول (سم)<input id="chh" type="number" inputmode="decimal" min="20" max="200" value="80"></label></div>
+<p class="cn" id="calcItem"></p><div class="cr"><label>العرض (سم)<input id="cw" type="number" inputmode="decimal" min="20" max="200" value="60"></label><label>الطول (سم)<input id="chh" type="number" inputmode="decimal" min="20" max="200" value="80"></label></div>
 <fieldset class="gs"><legend style="position:absolute;opacity:0">الخامة</legend><label><input type="radio" name="ct" value="g" checked><span>جليتر</span></label><label><input type="radio" name="ct" value="c"><span>كانفس</span></label></fieldset>
 <fieldset class="gs"><legend style="position:absolute;opacity:0">الإطار</legend><label><input type="radio" name="cf" value="1" checked><span>بفريم</span></label><label><input type="radio" name="cf" value="0"><span>بدون فريم</span></label></fieldset>
 <fieldset class="gs"><legend style="position:absolute;opacity:0">النوع</legend><label><input type="radio" name="ch" value="0" checked><span>برنت</span></label><label><input type="radio" name="ch" value="1"><span>هاند ميد</span></label></fieldset>
-<div class="cq" id="cq" aria-live="polite"></div><a class="pbn" id="cwa" href="#" target="_blank" rel="noopener">اطلب بالمقاس ده على واتساب</a>
+<label class="cn" id="calcFrame">لون الفريم <select class="gz" id="calcColor"><option>بني طبيعي</option><option>أسود</option><option>خشبي</option></select></label>
+<div class="cq" id="cq"  aria-live="polite"></div><a class="pbn" id="cwa" href="#" target="_blank" rel="noopener">اطلب بالمقاس ده على واتساب</a>
 <div class="cn" style="margin-top:18px">مقاسات جاهزة:</div><div class="cz" id="cz"></div></div></div>
 <div class="sh" id="sh-frame" hidden role="dialog" aria-modal="true" aria-labelledby="fzt"><div class="sp"><button class="sx" type="button" aria-label="إغلاق">×</button><div class="ce">FRAME CLOSE-UP</div><h2 id="fzt"></h2><img id="fzi" alt="صورة قريبة لزاوية الفريم" style="width:100%;max-height:60svh;object-fit:contain;border-radius:12px;background:#0e0b09"><p class="dn">الصورة توضيحية لشكل زاوية الفريم وخامته، واللون ممكن يختلف بدرجة بسيطة حسب الإضاءة.</p></div></div>
 <button class="cfab" id="cfab" type="button" aria-label="سلة الطلبات" data-open="sh-cart"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 7H6"/></svg><span class="cbd" id="cbd" hidden>0</span></button>
@@ -420,52 +468,83 @@ var sc=document.querySelector('.scene'),base=sc.querySelector('.bg'),slides=[bas
 ['#t-big','#t-print','#t-abs'].forEach(function(s){var c=document.createElement('img');c.className='bg';c.alt='';c.src=document.querySelector(s).src;c.style.cssText='opacity:0;object-position:50% center';sc.insertBefore(c,sc.querySelector('.shade'));slides.push(c)});
 var n=0;setInterval(function(){slides[n].style.opacity=0;n=(n+1)%slides.length;slides[n].style.opacity=1},6000);
 </script>
+<script src="./shop.js?v=1214"></script>
 <script>
 (function(){
-var WA='201276593304',IPA='proartenbd@instapay',IPL='https://ipn.eg/S/proartenbd/instapay/4jnQ7r';
-var PR={"30x40":[230,450,350,565],"30x50":[290,545,420,675],"40x50":[370,655,520,805],"40x60":[430,740,605,915],"50x80":[755,1165,950,1360],"60x80":[835,1285,1085,1540],"70x100":[1380,1945,1580,2150],"80x120":[1635,2315,2015,2695],"100x100":[2005,2685,2195,2875]},SZ=Object.keys(PR),
-A=SZ.map(function(s){var p=s.split('x');return p[0]*p[1]});
-function ix(t,f){return(t==='g'?0:2)+(f==='1'?1:0)}
-function price(s,t,f,hm){return hm&&HM[s]?HM[s][ix(t,f)]:PR[s][ix(t,f)]}
-function est(a,k){var n=SZ.length,i=0;while(i<n-2&&a>A[i+1])i++;var p0=A[i],p1=A[i+1],v0=PR[SZ[i]][k],v1=PR[SZ[i+1]][k];
-if(a>A[n-1]){var q=(PR[SZ[n-1]][k]-PR[SZ[n-3]][k])/(A[n-1]-A[n-3]);return PR[SZ[n-1]][k]+q*(a-A[n-1])}
-return Math.max(v0+(v1-v0)*(a-p0)/(p1-p0),25)}
-function quote0(w,h,t,f){if(!(w>=20&&h>=20&&w<=200&&h<=200&&w*h<=15000))return null;var a=Math.min(w,h),b=Math.max(w,h),key=a+'x'+b,k=ix(t,f);
-if(PR[key])return{v:PR[key][k],exact:true};return{v:Math.round(est(a*b,k)/5)*5,exact:false}}
-function hmAdd(A){var h=A<7000?0:A<9600?250:A<10000?400:A===10000?480:650;return Math.ceil(h*1.17/0.35/5)*5}
-var HM={"70x100": [2215, 2785, 2415, 2985], "80x120": [2975, 3655, 3350, 4030], "100x100": [3610, 4290, 3800, 4480]};
-function quote(w,h,t,f,hm){var r=quote0(w,h,t,f);if(!r||!hm)return r;var a=Math.min(w,h),b=Math.max(w,h),key=a+'x'+b;if(a*b<7000)return{v:0,none:true};if(HM[key])return{v:HM[key][ix(t,f)],exact:true};return{v:r.v+hmAdd(a*b),exact:false}}
-function wa(m){return'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
-window.PRO={PR:PR,SZ:SZ,price:price,quote:quote,wa:wa,open:open,HM:HM};
+var IPA='proartenbd@instapay',IPL='https://ipn.eg/S/proartenbd/instapay/4jnQ7r';
+var SZ=PRO.SZ, quote=PRO.quote, wa=PRO.wa;
+PRO.open=open;
+var product=null;
+function setOptions(item,x){
+ product=item;
+ document.getElementById('calcItem').textContent=item?item.name+' · '+item.id:'';
+ if(x){
+  [cw.value,chh.value]=x.s.split('x');
+  for(const [name,value] of Object.entries({ct:x.t,cf:x.f,ch:item.category==='hand'?'1':'0'}))
+    document.querySelector('input[name="'+name+'"][value="'+value+'"]').checked=true;
+  document.getElementById('calcColor').value=x.c;
+ }
+ render();
+}
+PRO.custom=function(item,x){setOptions(item,x);open('sh-calc')};
 var last;
 function open(id,tab){var s=document.getElementById(id);last=document.activeElement;s.hidden=false;document.body.style.overflow='hidden';if(tab)show(tab);s.querySelector('.sx').focus()}
 function close(s){s.hidden=true;document.body.style.overflow='';if(last&&last.focus)last.focus()}
 function show(t){[].forEach.call(document.querySelectorAll('#sh-info [data-p]'),function(p){p.hidden=p.dataset.p!==t});[].forEach.call(document.querySelectorAll('#sh-info [data-t]'),function(b){b.setAttribute('aria-selected',b.dataset.t===t)})}
-document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){open(o.dataset.open,o.dataset.tab);return}
+document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){if(o.dataset.open==="sh-calc")setOptions(null);open(o.dataset.open,o.dataset.tab);return}
 var tb=e.target.closest('[data-t]');if(tb){show(tb.dataset.t);return}
 var s=e.target.closest('.sh');if(s&&(e.target===s||e.target.closest('.sx')))close(s)});
 addEventListener('keydown',function(e){if(e.key==='Escape')[].forEach.call(document.querySelectorAll('.sh:not([hidden])'),close)});
 var cw=document.getElementById('cw'),chh=document.getElementById('chh'),cq=document.getElementById('cq'),cwa=document.getElementById('cwa'),cz=document.getElementById('cz');
 function val(n){return document.querySelector('input[name='+n+']:checked').value}
-function render(){var w=parseFloat(cw.value),h=parseFloat(chh.value),t=val('ct'),f=val('cf'),hm=val('ch')==='1',q=quote(w,h,t,f,hm);cq.textContent='';if(q&&q.none){var m0=document.createElement('div');m0.className='cn';m0.textContent='الهاند ميد متاح من 100×70 وأكبر.';cq.appendChild(m0);cwa.href=wa('أريد الاستفسار عن لوحة هاند ميد');return}
-if(!q){var m=document.createElement('div');m.className='cn';m.textContent='اكتب عرض وطول بين 20 و200 سم (والمساحة ضمن الجدول)، أو اطلب عرض سعر خاص على واتساب.';cq.appendChild(m);cwa.href=wa('أريد عرض سعر لوحة مقاس '+cw.value+'×'+chh.value+' سم');return}
+function render(){var w=parseFloat(cw.value),h=parseFloat(chh.value),t=val('ct'),f=val('cf'),hm=val('ch')==='1',q=quote(w,h,t,f,hm);cq.textContent='';
+ document.getElementById('calcFrame').hidden=f!=='1';
+ const context=product?'\n'+PRO.reference(product):'';
+ const options=(t==='g'?'جليتر':'كانفس')+(f==='1'?' بفريم '+document.getElementById('calcColor').value:' بدون فريم')+(hm?' — هاند ميد':' — برنت');
+ if(q&&q.none){var m0=document.createElement('div');m0.className='cn';m0.textContent='الهاند ميد متاح من 100×70 وأكبر.';cq.appendChild(m0);cwa.href=wa('استفسار عن '+options+' مقاس '+w+'×'+h+' سم'+context);return}
+if(!q){var m=document.createElement('div');m.className='cn';m.textContent='اكتب عرض وطول بين 20 و200 سم (والمساحة ضمن الجدول)، أو اطلب عرض سعر خاص على واتساب.';cq.appendChild(m);cwa.href=wa('أريد عرض سعر '+options+' مقاس '+cw.value+'×'+chh.value+' سم'+context);return}
 var p=document.createElement('div');p.className='cp';p.textContent=q.v.toLocaleString('en-US')+' ';var sm=document.createElement('small');sm.textContent='جنيه';p.appendChild(sm);
 var n=document.createElement('div');n.className='cn';n.textContent=q.exact?'سعر المقاس ده من جدول الأسعار.':'سعر تقديري لمقاس مخصص، وبنأكد السعر النهائي معاك على واتساب.';cq.appendChild(p);cq.appendChild(n);
-cwa.href=wa((q.exact?'أريد لوحة ':'أريد طلب مخصوص — لوحة ')+(t==='g'?'جليتر':'كانفس')+(f==='1'?' بفريم':' بدون فريم')+(hm?' — هاند ميد':'')+' مقاس '+w+'×'+h+' سم — السعر المعروض '+q.v+' جنيه'+(q.exact?'':' (تقديري)'))}
+cwa.href=wa((q.exact?'أريد لوحة ':'أريد طلب مخصوص — لوحة ')+options+' مقاس '+w+'×'+h+' سم — السعر المعروض '+q.v+' جنيه'+(q.exact?'':' (تقديري)')+context)}
+document.getElementById('calcColor').addEventListener('change',render);
 [cw,chh].forEach(function(x){x.addEventListener('input',render)});
 [].forEach.call(document.querySelectorAll('#sh-calc input[type=radio]'),function(x){x.addEventListener('change',render)});
 SZ.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s.replace('x','×');b.addEventListener('click',function(){var p=s.split('x');cw.value=p[0];chh.value=p[1];render()});cz.appendChild(b)});
 render();
 document.getElementById('iwa').href=wa('عندي سؤال عن الطلب');
 [].forEach.call(document.querySelectorAll('a.b.o[href^="https://wa.me/"],#order .pbtn'),function(a){a.href=wa('أريد طلب لوحة مخصوصة')});
-if(IPA){document.getElementById('pay').hidden=false;document.getElementById('ipa').textContent=IPA;document.getElementById('ipl').href=IPL;document.getElementById('ipc').addEventListener('click',function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(IPA).then(function(){b.textContent='تم النسخ ✓'},function(){})})}
+if(IPA){document.getElementById('pay').hidden=false;document.getElementById('ipa').textContent=IPA;document.getElementById('ipl').href=IPL;document.getElementById('ipc').addEventListener('click',function(){var b=this;function manual(){window.prompt('انسخ عنوان الدفع',IPA)}if(navigator.clipboard)navigator.clipboard.writeText(IPA).then(function(){b.textContent='تم النسخ ✓'},manual);else manual()})}
 })();
 </script>
 <script>
-(function(){var C=[["our", "OUR WORK", "سابقة أعمالنا"], ["abs", "ABSTRACT ART", "فن تجريدي"], ["isl", "ISLAMIC ART", "فن إسلامي"], ["hand", "HAND MADE", "هاند ميد"], ["print", "PRINTED ART", "لوحات مطبوعة"], ["wall", "WALLPAPER", "ورق حائط"], ["parts", "3 PARTS", "سيت ٣ قطع"], ["big", "BIG SIZE ART", "مقاسات كبيرة"]],CAT={"parts": [{"id": "parts-3set01", "name": "سيت ٣ قطع تجريدي", "img": "images/img-09-ccc7cbaaf6.jpg"}, {"id": "parts-1766e", "name": "سيت ٣ قطع ذهبي", "img": "images2/parts-gold.jpg"}], "abs": [{"id": "abs-0a99c", "name": "فن تجريدي 1", "img": "images/img-13-9c22c1f016.jpg"}, {"id": "abs-e6355", "name": "فن تجريدي 2", "img": "images/img-14-d6ccac5363.jpg"}, {"id": "abs-63ce7", "name": "فن تجريدي 3", "img": "images/img-15-d0af894974.jpg"}, {"id": "abs-c839b", "name": "فن تجريدي 4", "img": "images/img-16-87c6d444a8.jpg"}], "hand": [{"id": "hand-b0be6", "name": "هاند ميد بارز على كانفس", "img": "images/img-17-1310c54bd5.jpg"}, {"id": "hand-6c7af", "name": "هاندميد جولد بارز", "img": "images/img-18-e51c22c5c5.jpg"}, {"id": "hand-ced50", "name": "هاندميد على كانفس", "img": "images/img-19-eb3604db24.jpg"}], "isl": [{"id": "isl-7a77f", "name": "ماشاء الله فيروزى ابيض", "img": "images/img-20-e5010d600b.jpg"}, {"id": "isl-2d134", "name": "بسم الله فيروزى ابيض", "img": "images/img-21-9b2723f10a.jpg"}, {"id": "isl-a58cf", "name": "الله بوهيمى كحلى", "img": "images/img-22-1f04ad20bf.jpg"}, {"id": "isl-21bc7", "name": "سبحان الله", "img": "images/img-23-752ae263bf.jpg"}, {"id": "isl-32672", "name": "الكعبه", "img": "images/img-24-2f05a5dcbf.jpg"}, {"id": "isl-26a71", "name": "اللهم بارك هذا البيت", "img": "images/img-25-65d953d799.jpg"}, {"id": "isl-28b32", "name": "سورة الفلق", "img": "images2/islamic-6.jpg"}, {"id": "isl-8c17b", "name": "سورة الناس", "img": "images2/islamic-7.jpg"}, {"id": "isl-a76fd", "name": "توكل", "img": "images2/islamic-8.jpg"}, {"id": "isl-6332e", "name": "صبر", "img": "images2/islamic-9.jpg"}], "print": [{"id": "print-0df31", "name": "فن رومانى بلمسه ذهبيه", "img": "images/img-26-17e1331085.jpg"}, {"id": "print-db07e", "name": "رقعه الشطرنج الملكية", "img": "images/img-27-5b5f92c9ce.jpg"}, {"id": "print-1741e", "name": "طبيعه خلابه الوان دافئه", "img": "images/img-28-2ff749368d.jpg"}, {"id": "print-eba76", "name": "فاز مع الوان خضراء هادئه", "img": "images/img-29-1de67505f2.jpg"}, {"id": "print-b8c88", "name": "ابستراكت بالوان البيج والبنى", "img": "images/img-30-16d0666920.jpg"}, {"id": "print-47191", "name": "وجه بالوان مائيه جميله", "img": "images/img-31-3b3e0ce2bf.jpg"}, {"id": "print-848ac", "name": "ابستراكت بنى غامق فى بيج", "img": "images/img-32-5ca2366051.jpg"}, {"id": "print-6b4bf", "name": "فاز مع فروع خلفيه ازرق واصفر", "img": "images/img-33-8af01e558e.jpg"}, {"id": "print-df58b", "name": "اشكال هندسيه ملونه", "img": "images/img-34-4cf29e2aea.jpg"}, {"id": "print-f3958", "name": "ابستراكت لاين أرت مع لمسه حمراء داكنه", "img": "images/img-35-cadac1bb96.jpg"}, {"id": "print-bfb69", "name": "سيارة بورش فارهه", "img": "images/img-36-395a53b036.jpg"}, {"id": "print-716d3", "name": "بورش سوداء فارهه", "img": "images/img-37-5c0b2c36d7.jpg"}, {"id": "print-df4e8", "name": "لوحه تجريدى وجوه", "img": "images/img-38-d8f1e34469.jpg"}, {"id": "print-cd7a3", "name": "تسلق افريست طبيعه", "img": "images/img-39-7bb478232f.jpg"}, {"id": "print-42533", "name": "ابستراكت بيج 66", "img": "images/img-40-55adaea2c0.jpg"}, {"id": "print-9e399", "name": "الوان متعدده مودرن", "img": "images/img-41-3a2414d891.jpg"}, {"id": "print-ca6b4", "name": "مركب وقت الغروب", "img": "images/img-42-68f17572aa.jpg"}, {"id": "print-48db4", "name": "مراكب الذهب مطبوعه", "img": "images/img-43-c95a885aab.jpg"}, {"id": "print-33063", "name": "ابستراكت اخضر و بيج", "img": "images/img-44-17db841299.jpg"}, {"id": "print-a9940", "name": "عصافير بخلفيه مذهبه مطبوع", "img": "images/img-45-724cee8b09.jpg"}, {"id": "print-18ce7", "name": "اشكال هندسيه الوان داكنه", "img": "images/img-46-b61f31ea2b.jpg"}, {"id": "print-14597", "name": "ابستراكت الوان لايت", "img": "images/img-47-66ed554fd3.jpg"}, {"id": "print-0dbd4", "name": "تجريدى اشخاص كحلى", "img": "images/img-48-5a2955dcec.jpg"}, {"id": "print-fbe7f", "name": "ابستراكت بربل 33", "img": "images/img-49-c7652ea5fb.jpg"}, {"id": "print-b78d0", "name": "ابستراكت بربل 44", "img": "images/img-50-94b2559e9d.jpg"}, {"id": "print-fe546", "name": "بوهيمى فحم", "img": "images/img-51-b5b625c0fd.jpg"}, {"id": "print-3a7ed", "name": "تجريدى رمادى خفيف", "img": "images/img-52-5e8197b5fa.jpg"}, {"id": "print-87355", "name": "تجريدى بتاثير خشن", "img": "images2/print-28.jpg"}, {"id": "print-145ba", "name": "تجريدى ابيض اوف وايت", "img": "images2/print-29.jpg"}, {"id": "print-3bb95", "name": "ابستراكت ازرق ابيض بلو", "img": "images2/print-30.jpg"}, {"id": "print-1f120", "name": "ابستراكت بنى اوف وايت 11", "img": "images2/print-31.jpg"}, {"id": "print-d70ef", "name": "ابستراكت بنى اوف وايت 22", "img": "images2/print-32.jpg"}, {"id": "print-a96bc", "name": "مودرن ابستراكت لايت جرين", "img": "images2/print-33.jpg"}, {"id": "print-b2657", "name": "سيده القبعه بنى بيج", "img": "images2/print-34.jpg"}, {"id": "print-ae0c0", "name": "جبل فيكتور", "img": "images2/print-35.jpg"}, {"id": "print-cca6f", "name": "جراى جيرل", "img": "images2/print-36.jpg"}, {"id": "print-484a5", "name": "سيده الورد", "img": "images2/print-37.jpg"}, {"id": "print-d1f54", "name": "ابستراكت ذهب بارز مطبوعه", "img": "images2/print-38.jpg"}, {"id": "print-e6fc2", "name": "تجريدى ابيض اوف وايت 44", "img": "images2/print-39.jpg"}, {"id": "print-ad2b7", "name": "حصان لبنى وابيض مذهب مطبوع", "img": "images2/print-40.jpg"}], "our": [{"id": "our-eac8f", "img": "images/img-53-78c253717d.jpg"}, {"id": "our-a548f", "img": "images/img-54-d83907b746.jpg"}, {"id": "our-9a3b0", "img": "images/img-55-2c1db6d171.jpg"}, {"id": "our-36d06", "img": "images/img-56-df41d493f1.jpg"}, {"id": "our-810ab", "img": "images/img-57-e75092c10b.jpg"}, {"id": "our-3be30", "img": "images/img-58-410faa1e05.jpg"}, {"id": "our-5ced7", "img": "images/img-59-fdaa59d1c7.jpg"}, {"id": "our-4a5ad", "img": "images/img-60-501844b9a4.jpg"}, {"id": "our-99e46", "img": "images/img-61-433a6b1557.jpg"}, {"id": "our-c1394", "img": "images/img-62-d8a1478f45.jpg"}, {"id": "our-8446c", "img": "images/img-63-09f59d9bb6.jpg"}, {"id": "our-9ecca", "img": "images/img-64-a9d2bb79aa.jpg"}, {"id": "our-5091a", "img": "images/img-65-5d69e83323.jpg"}, {"id": "our-51c0d", "img": "images/img-66-fffda8afe3.jpg"}, {"id": "our-6ad48", "img": "images/img-67-f3867b7594.jpg"}, {"id": "our-bc85f", "img": "images/img-68-5d2acc085c.jpg"}, {"id": "our-f9457", "img": "images/img-69-e3038eedf1.jpg"}, {"id": "our-fceb0", "img": "images/img-70-f025117378.jpg"}, {"id": "our-21297", "img": "images/img-71-f23f5f04ae.jpg"}, {"id": "our-3204e", "img": "images/img-72-69ef0b9609.jpg"}, {"id": "our-40a25", "img": "images/img-73-2f794340cc.jpg"}, {"id": "our-df718", "img": "images/img-74-2ffa5b17df.jpg"}, {"id": "our-04211", "img": "images/img-75-59ccbe7a77.jpg"}, {"id": "our-7c663", "img": "images/img-76-d8a6ff3176.jpg"}, {"id": "our-5fe47", "img": "images/img-77-f1b22675e0.jpg"}, {"id": "our-9c6b8", "img": "images/img-78-b989b29cc6.jpg"}, {"id": "our-aeb9a", "img": "images/img-79-941fb099b2.jpg"}, {"id": "our-a0532", "img": "images/img-80-c7175e827d.jpg"}, {"id": "our-df34a", "img": "images/img-81-c6b97e8422.jpg"}, {"id": "our-f4a62", "img": "images/img-82-de650e3fed.jpg"}, {"id": "our-24903", "img": "images/img-83-6faa3d384c.jpg"}, {"id": "our-8d74d", "img": "images/img-84-da442dc8c8.jpg"}, {"id": "our-27757", "img": "images/img-85-ad3008b3f8.jpg"}, {"id": "our-bfaa2", "img": "images/img-86-3ec55d3817.jpg"}, {"id": "our-738c7", "img": "images/img-87-a81e1b460a.jpg"}, {"id": "our-2aa4c", "img": "images/img-88-db65f20014.jpg"}, {"id": "our-98204", "img": "images/img-89-808e750733.jpg"}, {"id": "our-543aa", "img": "images/img-90-89b596a305.jpg"}, {"id": "our-1b3e1", "img": "images/img-91-e9bbabeb44.jpg"}, {"id": "our-5b66a", "img": "images/img-92-a74f2124e5.jpg"}, {"id": "our-8f30a", "img": "images/img-93-c8e1a9413b.jpg"}, {"id": "our-d2205", "img": "images/img-94-d50cc26c2a.jpg"}, {"id": "our-8084b", "img": "images/img-95-8d42519b9a.jpg"}, {"id": "our-8b5da", "img": "images/img-96-fea2889393.jpg"}, {"id": "our-04196", "img": "images/img-97-84741b340e.jpg"}, {"id": "our-2707e", "img": "images/img-98-eb8239a821.jpg"}]},F=[["بني طبيعي","#5e524e"],["أسود","#34312f"],["خشبي","#c6995b"]],FI={"أسود": "images/img-99-8def8ed712.jpg", "بني طبيعي": "images/img-100-19b6d32fc9.jpg", "خشبي": "images/img-101-b28d470652.jpg"},S=PRO.SZ,SH=Object.keys(PRO.HM),PER=12,
+(function(){var C=[["all","ALL ART","كل اللوحات"],["our", "OUR WORK", "سابقة أعمالنا"], ["abs", "ABSTRACT ART", "فن تجريدي"], ["isl", "ISLAMIC ART", "فن إسلامي"], ["hand", "HAND MADE", "هاند ميد"], ["print", "PRINTED ART", "لوحات مطبوعة"], ["wall", "WALLPAPER", "ورق حائط"], ["parts", "3 PARTS", "سيت ٣ قطع"], ["big", "BIG SIZE ART", "مقاسات كبيرة"]],CAT=PRO.cat,F=[["بني طبيعي","#5e524e"],["أسود","#34312f"],["خشبي","#c6995b"]],FI={"أسود": "images/img-99-8def8ed712.jpg", "بني طبيعي": "images/img-100-19b6d32fc9.jpg", "خشبي": "images/img-101-b28d470652.jpg"},S=PRO.SZ,SH=Object.keys(PRO.HM),PER=12,
 g=document.getElementById('gg'),t=document.getElementById('gt'),nav=document.getElementById('pvv'),q=document.getElementById('pvs'),em=document.getElementById('pve'),pg=document.getElementById('pvp'),tm,cur='print',page=1,io;
 function el(n,c,x){var e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 C.forEach(function(c){var a=el('a',0,c[2]);a.href='#cat-'+c[0];a.dataset.k=c[0];nav.appendChild(a)});
+const $=id=>document.getElementById(id);
+const shade=$('shade'),room=$('room'),measure=$('measure'),limit=$('limit'),artType=$('artType');
+const artKeys=['print','hand','abs','isl','parts','big'];
+let loaded=false,loading=true;
+C.filter(c=>c[0]!=='our').forEach(c=>artType.add(new Option(c[2],c[0])));
+Object.entries(PRO.colors).forEach(([k,v])=>shade.add(new Option(v,k)));
+S.forEach(s=>measure.add(new Option(s.replace('x','×'),s)));
+function reset(){[q,shade,room,measure,limit].forEach(el=>el.value='');page=1;render()}
+$('resetFilters').onclick=reset;
+[shade,room,measure,limit].forEach(el=>el.addEventListener('input',()=>{page=1;render()}));
+artType.onchange=()=>{location.hash='cat-'+artType.value};
+ $('clearSelection').onclick=reset;
+function action(label,cls){
+ const a=el('a','assist '+cls,label);return a;
+}
+function direct(p){
+ const a=action('استفسر على واتساب','contact');
+ a.target='_blank';a.rel='noopener';a.href=PRO.wa('ممكن تفاصيل عن التصميم ده؟\n'+PRO.reference(p));return a;
+}
+function enlarge(w,p,link){
+ w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-label','تكبير '+displayName(p));
+ w.onclick=()=>{$('wzi').src=p.img;$('wza').href=link.href;PRO.open('sh-work')};
+ w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();w.click()}};
+}
 function wallpaperCard(p){
 var c=el('article','gc'),w=el('div','gi'),im=el('img'),b=el('div','gb');
 im.src=p.img;im.alt=displayName(p);im.loading='lazy';w.appendChild(im);c.appendChild(w);b.appendChild(el('h3',0,displayName(p)));b.appendChild(el('p','gfrom','من 290 جنيه / م²'));
@@ -487,13 +566,13 @@ note.hidden=!self;order.disabled=!valid;add.disabled=!valid;
 if(!valid){price.textContent='أدخل العرض والطول لإظهار السعر';return}
 var area=wv*hv/10000,total=Math.round(area*rate*100)/100;
 price.textContent=area.toFixed(2)+' م² × '+rate+' ج/م² = '+total.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})+' جنيه';
-order.onclick=function(){var msg='طلب تصميم ورق حائط مخصوص — '+(p.name||'')+'\nالمقاس: عرض '+wv+' × طول '+hv+' سم\nالنوع: '+(self?'ذاتي اللصق':'غير ذاتي اللصق')+' — '+rate+' جنيه/م²\nالمساحة: '+area.toFixed(2)+' م²\nالسعر: '+total+' جنيه (بدون تركيب، والشحن يُحسب حسب المحافظة)'+(self&&wv>150?'\nتنبيه: عرض أكبر من 150 سم، وسيُقسّم التصميم إلى أكثر من قطعة.':'');window.open(PRO.wa(msg),'_blank','noopener')}}
-add.addEventListener('click',function(){var wv=parseFloat(width.value),hv=parseFloat(height.value),self=fs.querySelector(':checked').value==='self';PRO.addWallpaper({id:p.id,name:p.name,kind:'wallpaper',w:wv,h:hv,self:self?1:0});add.textContent='اتضاف للسلة ✓';setTimeout(function(){add.textContent='أضف للسلة'},1800)});
-width.addEventListener('input',update);height.addEventListener('input',update);fs.addEventListener('change',update);update();b.appendChild(add);b.appendChild(order);c.appendChild(b);return c}
-function displayName(p){var n=p.name||'';var labels={abs:'لوحة تجريدية',isl:'لوحة إسلامية',hand:'لوحة هاند ميد',print:'لوحة مطبوعة',wall:'ورق حائط',parts:'مجموعة لوحات',big:'لوحة كبيرة'};return /^(لوحة|لوحات|ورق حائط|مجموعة)/.test(n)||!labels[cur]?n:labels[cur]+' — '+n}
-function card(p){if(cur==='wall')return wallpaperCard(p);var hm=cur==='hand',L=hm?SH:S,c=el('article','gc'),w=el('div','gi'),im=el('img');im.src=p.img;im.alt=displayName(p);im.loading='lazy';w.appendChild(im);c.appendChild(w);
-var b=el('div','gb');b.appendChild(el('h3',0,displayName(p)));var prices=hm?PRO.HM:PRO.PR;var minP=Math.min.apply(null,L.reduce(function(a,size){return a.concat(prices[size]||[])},[]));if(Number.isFinite(minP))b.appendChild(el('p','gfrom','من '+minP.toLocaleString('en-US')+' جنيه'));if(p.description)b.appendChild(el('p','gdesc',p.description));if(hm)b.appendChild(el('span','cn','هاند ميد — متاح من 70×100 فأكبر'));
-var sz=el('select','gz');sz.setAttribute('aria-label','المقاس');L.forEach(function(s){var o=el('option',0,s.replace('x','×')+' سم');o.value=s;sz.appendChild(o)});sz.value=hm?'70x100':'60x80';
+order.onclick=function(){var msg='طلب تصميم ورق حائط مخصوص — '+PRO.reference(p)+'\nالمقاس: عرض '+wv+' × طول '+hv+' سم\nالنوع: '+(self?'ذاتي اللصق':'غير ذاتي اللصق')+' — '+rate+' جنيه/م²\nالمساحة: '+area.toFixed(2)+' م²\nالسعر: '+total+' جنيه (بدون تركيب، والشحن يُحسب حسب المحافظة)'+(self&&wv>150?'\nتنبيه: عرض أكبر من 150 سم، وسيُقسّم التصميم إلى أكثر من قطعة.':'');window.open(PRO.wa(msg),'_blank','noopener')}}
+add.addEventListener('click',function(){var wv=parseFloat(width.value),hv=parseFloat(height.value),self=fs.querySelector(':checked').value==='self';if(PRO.addWallpaper({id:p.id,name:p.name,kind:'wallpaper',w:wv,h:hv,self:self?1:0})===false)add.textContent='الحد الأقصى ٢٠ قطعة';else add.textContent='اتضاف للسلة ✓';setTimeout(function(){add.textContent='أضف للسلة'},1800)});
+width.addEventListener('input',update);height.addEventListener('input',update);fs.addEventListener('change',update);update();b.appendChild(add);b.appendChild(order);const ask=direct(p);b.appendChild(ask);enlarge(w,p,ask);c.appendChild(b);return c}
+function displayName(p){var n=p.name||'';var labels={abs:'لوحة تجريدية',isl:'لوحة إسلامية',hand:'لوحة هاند ميد',print:'لوحة مطبوعة',wall:'ورق حائط',parts:'مجموعة لوحات',big:'لوحة كبيرة'};return /^(لوحة|لوحات|ورق|مجموعة|هاند|سيت|مقاسات كبيرة|فن إسلامي|فن تجريدي)/.test(n)||!labels[p.category]?n:labels[p.category]+' — '+n}
+function card(p){if(p.category==='wall')return wallpaperCard(p);var hm=p.category==='hand',L=hm?SH:S,c=el('article','gc'),w=el('div','gi'),im=el('img');im.src=p.img;im.alt=displayName(p);im.loading='lazy';w.appendChild(im);c.appendChild(w);
+var b=el('div','gb');b.appendChild(el('h3',0,displayName(p)));var prices=hm?PRO.HM:PRO.PR;var minP=Math.min.apply(null,(measure.value?[measure.value]:L).reduce(function(a,size){return a.concat(prices[size]||[])},[]));if(Number.isFinite(minP))b.appendChild(el('p','gfrom','من '+minP.toLocaleString('en-US')+' جنيه'));if(p.description)b.appendChild(el('p','gdesc',p.description));if(hm)b.appendChild(el('span','cn','متاح من 70×100 سم'));
+var sz=el('select','gz');sz.setAttribute('aria-label','المقاس');L.forEach(function(s){var o=el('option',0,s.replace('x','×')+' سم');o.value=s;sz.appendChild(o)});sz.value=measure.value||(hm?'70x100':'60x80');
 function seg(n,opts){var fs=el('fieldset','gs'),lg=el('legend');lg.style.cssText='position:absolute;opacity:0';lg.textContent=n;fs.appendChild(lg);opts.forEach(function(o,i){var lb=el('label'),r=el('input');r.type='radio';r.name=n+p.id;r.value=o[0];r.checked=!i;lb.appendChild(r);lb.appendChild(el('span',0,o[1]));fs.appendChild(lb)});return fs}
 var ty=seg('ty',[['g','جليتر'],['c','كانفس']]),fr=seg('fr',[['1','بفريم'],['0','بدون']]);
 var ff=el('fieldset','gf'),l2=el('legend');l2.style.cssText='position:absolute;opacity:0';l2.textContent='لون الفريم';ff.appendChild(l2);var fn=el('span','gfn',F[0][0]);
@@ -501,30 +580,88 @@ F.forEach(function(f,i){var lb=el('label'),r=el('input');r.type='radio';r.name='
 var fi=el('img');fi.alt='';var fz=el('button','fz');fz.type='button';fz.setAttribute('aria-label','شوف الفريم من قريب');fz.appendChild(fi);fz.addEventListener('click',function(){var x=cur2();document.getElementById('fzi').src=FI[x.c];document.getElementById('fzt').textContent='إطار '+x.c;PRO.open('sh-frame')});ff.appendChild(fz);
 var pr=el('div','gp'),ad=el('button','ga','إضافة للسلة');ad.type='button';
 function cur2(){return{s:sz.value,t:ty.querySelector(':checked').value,f:fr.querySelector(':checked').value,c:ff.querySelector(':checked').value}}
-function up(){var x=cur2();pr.textContent=PRO.price(x.s,x.t,x.f,hm).toLocaleString('en-US')+' جنيه';ff.hidden=x.f==='0';fn.textContent='إطار '+x.c;fi.src=FI[x.c]}
+const tryIt=action('جرّبها في بيتك','try'),ask=direct(p);
+enlarge(w,p,ask);
+if(limit.value>0 && PRO.price(sz.value,'g','1',hm)>Number(limit.value)){
+ if(!measure.value)sz.value=L[0];
+ fr.querySelector('[value="0"]').checked=true;
+}
+function up(){var x=cur2();
+ const chosen=PRO.price(x.s,x.t,x.f,hm);
+ tryIt.href='./visualizer.html?'+new URLSearchParams({id:p.id,...x});
+ ask.href=PRO.wa('ممكن تفاصيل وموعد تسليم اللوحة دي؟\n'+PRO.reference(p)+'\n'+x.s.replace('x','×')+' سم · '+(hm?'هاند ميد':'برنت')+' · '+(x.t==='g'?'جليتر':'كانفس')+' · '+(x.f==='1'?'فريم '+x.c:'بدون فريم')+' · '+chosen+' جنيه');
+ pr.textContent=PRO.price(x.s,x.t,x.f,hm).toLocaleString('en-US')+' جنيه';ff.hidden=x.f==='0';fn.textContent='إطار '+x.c;fi.src=FI[x.c]}
 c.addEventListener('change',up);up();
-ad.addEventListener('click',function(){var x=cur2();PRO.add({id:p.id,name:p.name,hm:hm?1:0,s:x.s,t:x.t,f:x.f,c:x.c});
-t.textContent='تمت الإضافة للسلة: '+x.s.replace('x','×')+' سم · '+(x.t==='g'?'جليتر':'كانفس')+(hm?' · هاند ميد':'')+(x.f==='1'?' · إطار '+x.c:' · بدون فريم')+' · '+PRO.price(x.s,x.t,x.f,hm)+' جنيه';t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2400)});
-var mk=el('button','fk','مقاس مختلف؟ احسبه واطلب مخصوص');mk.type='button';mk.addEventListener('click',function(){PRO.open('sh-calc')});
-b.appendChild(sz);b.appendChild(mk);b.appendChild(ty);b.appendChild(fr);b.appendChild(ff);b.appendChild(pr);b.appendChild(ad);if(p.isNew)b.appendChild(el('span','new-label','جديد'));c.appendChild(b);return c}
+ad.addEventListener('click',function(){var x=cur2();var added=PRO.add({id:p.id,name:p.name,hm:hm?1:0,s:x.s,t:x.t,f:x.f,c:x.c});
+t.textContent=added===false?'الحد الأقصى ٢٠ قطعة لكل اختيار':'تمت الإضافة للسلة: '+x.s.replace('x','×')+' سم · '+(x.t==='g'?'جليتر':'كانفس')+(hm?' · هاند ميد':'')+(x.f==='1'?' · إطار '+x.c:' · بدون فريم')+' · '+PRO.price(x.s,x.t,x.f,hm)+' جنيه';t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2400)});
+var mk=el('button','fk','مقاس مختلف؟ احسبه واطلب مخصوص');mk.type='button';mk.addEventListener('click',function(){PRO.custom(p,cur2())});
+b.appendChild(sz);b.appendChild(mk);b.appendChild(ty);b.appendChild(fr);b.appendChild(ff);b.appendChild(pr);b.append(ad,tryIt,ask);if(p.isNew)b.appendChild(el('span','new-label','جديد'));c.appendChild(b);return c}
 function work(p){var c=el('div','wkc'),b=el('button','wk'),im=el('img');b.type='button';im.src=p.img;im.alt=p.name||'من أعمال PRO ART';im.loading='lazy';b.appendChild(im);b.setAttribute('aria-label','شوف الصورة كبيرة');
-b.addEventListener('click',function(){document.getElementById('wzi').src=p.img;document.getElementById('wza').href=PRO.wa('عجبتني لوحة من أعمالكم وعايز لوحة زيها — ممكن تفاصيل؟');PRO.open('sh-work')});c.appendChild(b);if(p.name)c.appendChild(el('h3','wkt',p.name));if(p.description)c.appendChild(el('p','gdesc',p.description));if(p.isNew)c.appendChild(el('span','new-label','جديد'));return c}
+b.addEventListener('click',function(){document.getElementById('wzi').src=p.img;document.getElementById('wza').href=PRO.wa('عجبتني اللوحة دي وعايز أعرف تفاصيلها\n'+PRO.reference(p));PRO.open('sh-work')});c.appendChild(b);if(p.name)c.appendChild(el('h3','wkt',p.name));if(p.description)c.appendChild(el('p','gdesc',p.description));if(p.isNew)c.appendChild(el('span','new-label','جديد'));return c}
 function pager(n){pg.textContent='';if(n<2)return;
 function bt(l,p,o){var b=el('button',0,l);b.type='button';if(o&&o.dis)b.disabled=true;if(o&&o.cur)b.setAttribute('aria-current','page');b.addEventListener('click',function(){page=p;render();var a=document.querySelector('.pvt');if(a)a.scrollIntoView({block:'start'})});pg.appendChild(b)}
 bt('السابق',page-1,{dis:page===1});for(var i=1;i<=n;i++)bt(String(i),i,{cur:i===page});bt('التالي',page+1,{dis:page===n})}
-function render(){g.textContent='';var k=q.value.trim(),all=CAT[cur]||[],L=all.filter(function(p){return !k||((p.name||'')+' '+displayName(p)).indexOf(k)>-1}),n=Math.max(1,Math.ceil(L.length/PER));if(page>n)page=n;
-var V=L.slice((page-1)*PER,page*PER),gal=cur==='our';em.hidden=!!L.length;pager(n);if(!V.length)return;
+function normalize(txt){
+ return txt.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).trim()
+}
+function matches(p){
+ const tags=Array.from(p.colors||'',c=>PRO.colors[c]).join(' ');
+ const hay=normalize([p.name,displayName(p),p.id,tags,p.description].join(' '));
+ if(!normalize(q.value).split(/\s+/).every(word=>hay.includes(word)))return false;
+ if(!p.colors.includes(shade.value)||!p.rooms.includes(room.value))return false;
+ if(!artKeys.includes(p.category))return true;
+ const prices=p.category==='hand'?PRO.HM:PRO.PR;
+ const list=measure.value?[measure.value]:Object.keys(prices);
+ return list.some(s=>prices[s]&&(!(limit.value>0)||Math.min(...prices[s])<=Number(limit.value)));
+}
+function render(){
+ g.textContent='';
+ const all=cur==='all'?artKeys.flatMap(k=>CAT[k]):CAT[cur]||[];
+ const L=all.filter(matches),n=Math.max(1,Math.ceil(L.length/PER));
+ page=Math.min(page,n);
+ const V=L.slice((page-1)*PER,page*PER),gal=cur==='our';
+ $('clearSelection').hidden=![q,shade,room,measure,limit].some(x=>x.value);
+ $('matches').textContent=loading?'جاري تحميل التصميمات…':L.length+' من '+all.length+' تصميم';
+ $('catalogWarning').hidden=loading||loaded;
+ em.hidden=!!L.length||loading;
+ pager(n);
+ if(loading){pager(1);return}
+ if(!V.length){
+  em.replaceChildren();
+  if(!all.length)em.textContent=loaded?'هنضيف تصميمات هنا قريبًا.':'تعذّر تحميل التصنيف.';
+  else{em.textContent='مفيش نتائج مطابقة. ';let clear=el('button','pvk','مسح البحث والاختيارات');clear.onclick=reset;em.append(clear)}
+  return;
+ }
 var ms=!gal&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window,cs=V.map(function(p){var c=gal?work(p):card(p);g.appendChild(c);return c});
 if(io)io.disconnect();g.classList.toggle('js',ms);document.getElementById('pv').classList.toggle('js',ms);
 if(ms){var n2=0;io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var d=(n2++%4)*140;e.target.style.transitionDelay=d+'ms';e.target.classList.add('in');io.unobserve(e.target);setTimeout(function(){e.target.style.transitionDelay=''},d+1100)}})},{threshold:.1});cs.forEach(function(x){io.observe(x)})}}
 function route(){var h=location.hash.replace('#',''),m=/^cat-(\w+)$/.exec(h),c=m&&C.filter(function(x){return x[0]===m[1]})[0];
-if(!c){if(document.body.classList.contains('pv-on')){document.body.classList.remove('pv-on');var s=document.getElementById('collections');if(s)s.scrollIntoView()}return}
-cur=c[0];page=1;q.value='';q.style.display=cur==='our'?'none':'';document.getElementById('pvc').textContent=c[1];document.getElementById('pvn').textContent=c[2];
+if(!c){$('filters').open=false;if(document.body.classList.contains('pv-on')){document.body.classList.remove('pv-on');var s=document.getElementById('collections');if(s)(document.getElementById(h)||s).scrollIntoView()}return}
+cur=c[0];page=1;q.value='';
+artType.value=cur;$('filters').hidden=cur==='our';
+$('filters').querySelector('summary').textContent=cur==='wall'?'اختار حسب اللون والغرفة':'اختار حسب نوع الفن واللون والغرفة والمقاس والسعر';
+$('dimension').hidden=$('budget').hidden=cur==='wall';
+if(cur==='all')$('filters').open=true;
+if(cur==='our'||cur==='wall'||!$('filters').open)measure.value=limit.value='';
+if(cur==='our'||!$('filters').open)shade.value=room.value='';
+q.style.display=cur==='our'?'none':'';document.getElementById('pvc').textContent=c[1];document.getElementById('pvn').textContent=c[2];
 [].forEach.call(nav.children,function(a){a.classList.toggle('on',a.dataset.k===cur)});
-document.body.classList.add('pv-on');window.scrollTo({top:0,left:0,behavior:'instant'});render()}
-function loadAutoCatalog(){return fetch('images/auto-catalog.json?'+Date.now()).then(function(r){if(!r.ok)throw new Error('catalog unavailable');return r.json()}).then(function(data){Object.keys(data).forEach(function(k){if(!Array.isArray(data[k]))return;if(!Array.isArray(CAT[k]))CAT[k]=[];CAT[k]=data[k].concat(CAT[k])})}).catch(function(){})}
+document.getElementById('proart-video-player').pause();document.body.classList.add('pv-on');
+nav.querySelector('.on').scrollIntoView({inline:'nearest',block:'nearest',behavior:'instant'});
+window.scrollTo({top:0,left:0,behavior:'instant'});render()}
+async function refresh(){
+ loading=true;
+ $('retry').disabled=true;
+ loaded=await PRO.load();
+ loading=false;$('retry').disabled=false;
+ if(document.body.classList.contains('pv-on'))render();
+ if(document.getElementById('sh-cart')&&!document.getElementById('sh-cart').hidden&&PRO.redraw)PRO.redraw();
+}
+$('retry').onclick=refresh;
 q.addEventListener('input',function(){page=1;render()});
-PRO.cat=CAT;addEventListener('hashchange',route);loadAutoCatalog().then(route);
+addEventListener('hashchange',route);
+if(/^#cat-/.test(location.hash))route();
+refresh();
 })();
 </script>
 <script>
@@ -538,8 +675,8 @@ function el(n,c,x){var e=document.createElement(n);if(c)e.className=c;if(x!=null
 function unit(i){if(i.kind==='wallpaper'){var rate=i.self?290:330;return Math.round(i.w*i.h/10000*rate*100)/100}return PRO.price(i.s,i.t,i.f,!!i.hm)}
 function fmt(n){return n.toLocaleString('en-US')+' جنيه'}
 function cnt(){return items.reduce(function(a,i){return a+i.q},0)}
-function key(i){return i.kind==='wallpaper'?[i.id,'wallpaper',i.w,i.h,i.self].join('|'):[i.id,i.s,i.t,i.f,i.c,i.hm].join('|')}
-function all(){var C=PRO.cat||{},o=[];for(var k in C){if(k==='hand'||k==='our')continue;C[k].forEach(function(p){o.push(p)})}return o}
+function key(i){return i.kind==='wallpaper'?[i.id,'wallpaper',i.w,i.h,i.self].join('|'):[i.id,i.s,i.t,i.f,i.f==='1'?i.c:'',i.hm].join('|')}
+function all(){var C=PRO.cat||{},o=[];for(var k in C){if(!['print','abs','isl'].includes(k))continue;C[k].forEach(function(p){o.push(p)})}return o}
 function find(id){var C=PRO.cat||{};for(var k in C){var L=C[k];for(var j=0;j<L.length;j++)if(L[j].id===id)return L[j]}return null}
 function desc(i){if(i.kind==='wallpaper'){var area=i.w*i.h/10000,rate=i.self?290:330;return'ورق حائط · عرض '+i.w+' × طول '+i.h+' سم · '+(i.self?'ذاتي اللصق':'غير ذاتي اللصق')+' · '+area.toFixed(2)+' م² × '+rate+' ج/م² · بدون تركيب'+(i.self&&i.w>150?' · يُقسَّم لأكثر من قطعة لأن العرض فوق 150 سم':'')}return i.s.replace('x','×')+' سم · '+(i.t==='g'?'جليتر':'كانفس')+(i.hm?' · هاند ميد':'')+' · '+(i.f==='1'?'بفريم ('+i.c+')':'بدون فريم')}
 function calc(){var sub=items.reduce(function(a,i){return a+unit(i)*i.q},0),hq=items.reduce(function(a,i){return a+(i.hm?i.q:0)},0),pct=0,why='';
@@ -547,15 +684,15 @@ if(sub>10000){pct=20;why='خصم الطلبات الكبيرة 20%'}else if(FIRS
 var dis=Math.round(sub*pct/100);return{sub:sub,hq:hq,gifts:Math.floor(hq/3),pct:pct,why:why,dis:dis,net:sub-dis}}
 function badge(){var n=cnt(),b=$('cbd');b.hidden=!n;b.textContent=n}
 function toast(m){var t=$('gt');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},3000)}
-PRO.add=function(it){var k=key(it),e=items.filter(function(i){return key(i)===k})[0];var before=e?e.q:0;if(e)e.q=Math.min(e.q+1,20);else{it.q=1;items.push(it)}save();badge();if(before<20&&window.PAAnalytics)window.PAAnalytics.event('add',{id:it.id,value:unit(it),quantity:1})};
-PRO.addWallpaper=function(it){var k=key(it),e=items.filter(function(i){return key(i)===k})[0],before=e?e.q:0;if(e)e.q=Math.min(e.q+1,20);else{it.q=1;items.push(it)}save();badge();if(window.PAAnalytics)window.PAAnalytics.event('add',{id:it.id,value:unit(it),quantity:1})};
+PRO.add=function(it){invalidate();var k=key(it),e=items.filter(function(i){return key(i)===k})[0];var before=e?e.q:0;if(e)e.q=Math.min(e.q+1,20);else{it.q=1;items.push(it)}save();badge();if(before===20)return false;if(before<20&&window.PAAnalytics)window.PAAnalytics.event('add',{id:it.id,value:unit(it),quantity:1})};
+PRO.addWallpaper=function(it){invalidate();var k=key(it),e=items.filter(function(i){return key(i)===k})[0],before=e?e.q:0;if(e)e.q=Math.min(e.q+1,20);else{it.q=1;items.push(it)}save();badge();if(before===20)return false;if(window.PAAnalytics)window.PAAnalytics.event('add',{id:it.id,value:unit(it),quantity:1})};
 PRO.first=function(){FIRST=true;save();draw();toast('اتفعّل خصم 10% على أول طلب ✓ هيظهر في سلتك')};
 function rows(){var L=$('cl');L.textContent='';
 if(!items.length)L.appendChild(el('p','cn','السلة فاضية — اختار لوحاتك من التصنيفات وضيفها هنا.'));
 items.forEach(function(i,ix){var r=el('div','ci'),p=find(i.id);
 if(p){var im=el('img');im.src=p.img;im.alt='';r.appendChild(im)}else r.appendChild(el('div'));
 var b=el('div','cb');b.appendChild(el('b',0,i.name));b.appendChild(el('span','cn',desc(i)));
-var q=el('div','cq2'),m=el('button',0,'−'),pl=el('button',0,'+'),n=el('span',0,String(i.q));m.type='button';pl.type='button';m.setAttribute('aria-label','تقليل الكمية');pl.setAttribute('aria-label','زيادة الكمية');
+var q=el('div','cq2'),m=el('button',0,'−'),pl=el('button',0,'+'),n=el('span',0,String(i.q));m.type='button';pl.type='button';pl.disabled=i.q>=20;m.setAttribute('aria-label','تقليل الكمية');pl.setAttribute('aria-label','زيادة الكمية');
 m.addEventListener('click',function(){if(i.q>1)i.q--;else items.splice(ix,1);save();draw()});
 pl.addEventListener('click',function(){if(i.q<20)i.q++;save();draw()});
 q.appendChild(m);q.appendChild(n);q.appendChild(pl);b.appendChild(q);
@@ -564,7 +701,9 @@ var d=el('button','fk','حذف');d.type='button';d.addEventListener('click',func
 r.appendChild(b);r.appendChild(s);L.appendChild(r)})}
 function gifts(n){var G=$('cgf');G.textContent='';GS.length=n;for(var k=0;k<n;k++)(function(k){var w=el('div','gift');w.appendChild(el('b',0,'هدية مجانية: لوحة برنت 60×80 سم'));
 var s=el('select');s.setAttribute('aria-label','اختار لوحة الهدية');var o0=el('option',0,'اختار لوحتك الهدية');o0.value='';s.appendChild(o0);
-all().forEach(function(p){var o=el('option',0,p.name);o.value=p.id;s.appendChild(o)});s.value=GS[k]||'';s.addEventListener('change',function(){GS[k]=s.value});w.appendChild(s);G.appendChild(w)})(k)}
+all().forEach(function(p){var o=el('option',0,p.name);o.value=p.id;s.appendChild(o)});s.value=GS[k]||'';var sample=el('img');sample.width=90;sample.alt='صورة الهدية';
+function showGift(){var p=find(s.value);sample.hidden=!p;if(p)sample.src=p.img}
+s.addEventListener('change',function(){GS[k]=s.value;showGift()});showGift();w.append(s,sample);G.appendChild(w)})(k)}
 function draw(){rows();var c=calc();$('ct').textContent=fmt(c.sub);
 $('cdr').hidden=!c.dis;$('cnr').hidden=!c.dis;if(c.dis){$('cdw').textContent=c.why;$('cdv').textContent='− '+fmt(c.dis);$('cnet').textContent=fmt(c.net)}
 var n=[];if(c.hq%3&&c.hq>0)n.push('ضيف '+(3-c.hq%3)+' لوحة هاند ميد كمان وخد لوحة برنت 60×80 هدية.');if(c.sub<=10000&&c.sub>=7000)n.push('ضيف '+fmt(Math.round((10000.01-c.sub)*100)/100)+' كمان لتعدّي 10,000 جنيه وتحصل على خصم 20% على إجمالي الطلب.');if(FIRST&&c.pct===20)n.push('اتطبق خصم 20% لأن إجمالي الطلب تعدّى 10,000 جنيه.');
@@ -572,13 +711,20 @@ $('cnu').textContent=n.join(' ');var fb=$('cfirst');fb.setAttribute('aria-presse
 gifts(c.gifts);$('cgo').hidden=!items.length;$('cv1t').hidden=!items.length;$('cfirst').hidden=!items.length;badge()}
 $('cfirst').addEventListener('click',function(){FIRST=!FIRST;save();draw()});
 document.addEventListener('click',function(e){var a=e.target.closest('[data-first]');if(a){e.preventDefault();PRO.first()}});
-function view(n){$('cv1').hidden=n!==1;$('cv2').hidden=n!==2;$('cart-t').textContent=n===1?'سلة الطلبات':'بيانات التوصيل';$('cready').hidden=true;var s=document.querySelector('#sh-cart .sp');if(s)s.scrollTop=0}
+PRO.redraw=draw;
+function view(n){invalidate();$('cv1').hidden=n!==1;$('cv2').hidden=n!==2;$('cart-t').textContent=n===1?'سلة الطلبات':'بيانات التوصيل';$('cready').hidden=true;var s=document.querySelector('#sh-cart .sp');if(s)s.scrollTop=0}
 $('cfab').addEventListener('click',function(){view(1);draw()});
 $('cgo').addEventListener('click',function(){view(2);if(items.length&&window.PAAnalytics)window.PAAnalytics.event('checkout',{value:calc().net,quantity:cnt()})});
 $('cback').addEventListener('click',function(){view(1)});
 ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'].forEach(function(g){var o=el('option',0,g);o.value=g;$('cg').appendChild(o)});
 function nd(s){return String(s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632})}
-$('cform').addEventListener('submit',function(e){e.preventDefault();var er=$('cer');er.textContent='';
+function invalidate(){
+ msg='';$('cready').hidden=true;$('ccopy').textContent='نسخ نص الطلب';
+ $('csend').removeAttribute('href');$('cmail').removeAttribute('href');
+}
+$('cform').addEventListener('input',invalidate);
+$('cform').addEventListener('change',invalidate);
+$('cform').addEventListener('submit',function(e){e.preventDefault();invalidate();var er=$('cer');er.textContent='';
 var nm=$('cn1').value.trim(),ph=nd($('cph').value).replace(/[\s-]/g,'').replace(/^(\+20|0020)/,'0'),gv=$('cg').value,ad=$('cad').value.trim(),nt=$('cnt').value.trim();
 function bad(m,f){er.textContent=m;$(f).focus()}
 if(!items.length){er.textContent='السلة فاضية.';return}
@@ -588,14 +734,14 @@ if(!gv){bad('اختار المحافظة.','cg');return}
 if(ad.length<10){bad('اكتب العنوان بالتفصيل (المنطقة والشارع ورقم المبنى).','cad');return}
 var t=new Date(),ref='PA-'+String(t.getFullYear()).slice(2)+('0'+(t.getMonth()+1)).slice(-2)+('0'+t.getDate()).slice(-2)+'-'+Math.floor(1000+Math.random()*9000),c=calc();
 var L=['طلب جديد من موقع PRO-ART','رقم الطلب: '+ref,'','الاسم: '+nm,'الموبايل: '+ph,'المحافظة: '+gv,'العنوان: '+ad];if(nt)L.push('ملاحظات: '+nt);
-L.push('','الطلبات:');items.forEach(function(i,k){L.push((k+1)+') '+i.name+' — '+desc(i)+' — الكمية '+i.q+' — '+fmt(unit(i)*i.q))});
+L.push('','الطلبات:');items.forEach(function(i,k){L.push((k+1)+') '+(PRO.reference(find(i.id))||i.name+' · '+i.id)+' — '+desc(i)+' — الكمية '+i.q+' — '+fmt(unit(i)*i.q))});
 L.push('','إجمالي المنتجات: '+fmt(c.sub));if(c.dis)L.push(c.why+': − '+fmt(c.dis)+(c.pct===10?' (بنتأكد من الرقم إنه أول طلب)':''));
-for(var k=0;k<c.gifts;k++){var gp=GS[k]?find(GS[k]):null;L.push('هدية '+(k+1)+': لوحة برنت 60×80 سم — '+(gp?gp.name:'الاختيار معاك على واتساب'))}
+for(var k=0;k<c.gifts;k++){var gp=GS[k]?find(GS[k]):null;L.push('هدية '+(k+1)+': لوحة برنت 60×80 سم — '+(gp?PRO.reference(gp):'الاختيار معاك على واتساب'))}
 L.push('الإجمالي بعد الخصم: '+fmt(c.net)+' (بدون الشحن)');msg=L.join('\n');
 $('csend').href=PRO.wa(msg);$('cmail').href='mailto:proart4decor@gmail.com?subject='+encodeURIComponent('طلب جديد '+ref)+'&body='+encodeURIComponent(msg);
 $('cready').hidden=false;$('cready').scrollIntoView({block:'nearest'})});
-$('ccopy').addEventListener('click',function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(msg).then(function(){b.textContent='تم النسخ ✓'},function(){})});
-$('cclr').addEventListener('click',function(){items=[];save();view(1);draw()});
+$('ccopy').addEventListener('click',function(){var b=this;if(!msg)return;function manual(){window.prompt('انسخ نص الطلب',msg)}if(navigator.clipboard)navigator.clipboard.writeText(msg).then(function(){b.textContent='تم النسخ ✓'},manual);else manual()});
+$('cclr').addEventListener('click',function(){items=[];FIRST=false;GS=[];invalidate();$('cform').reset();save();view(1);draw()});
 badge();
 })();
 </script>
@@ -606,18 +752,7 @@ var $=function(i){return document.getElementById(i)},pad=function(n){return(n<10
 /* صورة اليوم: تتغير كل يوم من تصنيف print */
 var t=new Date(),day=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5),p=P[day%P.length];
 var im=$('fl-img');im.src=p.img;im.alt=p.name||'لوحة الفلاش سيل';$('fl-name').textContent=p.name||'';
-$('fl-wa').href='https://wa.me/201276593304?text='+encodeURIComponent('أريد عرض Flash Sale خصم 50%'+(p.name?'\nاللوحة: '+p.name:''));
-/* عداد 6 ساعات: بيتجدد تلقائيًا كل 6 ساعات وبيظهر نفس الوقت لكل الزوار */
-var CY=6*3600*1000;
-function tick(){var r=CY-(Date.now()%CY),s=Math.floor(r/1000);$('fl-h').textContent=pad(Math.floor(s/3600));$('fl-m').textContent=pad(Math.floor(s%3600/60));$('fl-s').textContent=pad(s%60)}
-tick();setInterval(tick,1000);
-/* الخط بيتحرك رايح جاي بسرعة متوسطة */
-var box=document.querySelector('.fl-mq'),tx=$('fl-mq');
-function sway(){var d=box.clientWidth-tx.offsetWidth,a=Math.abs(d),from,to;
-if(d>=0){from=0;to=d}else{from=0;to=d}
-var dur=Math.min(10,Math.max(3,a/45));
-tx.style.setProperty('--fl-from',from+'px');tx.style.setProperty('--fl-to',to+'px');tx.style.setProperty('--fl-dur',dur+'s')}
-sway();addEventListener('resize',sway);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sway);
+$('fl-wa').href='https://wa.me/201276593304?text='+encodeURIComponent('أريد عرض Flash Sale خصم 50%'+'\n'+PRO.reference(p));
 })();
 </script>
 
